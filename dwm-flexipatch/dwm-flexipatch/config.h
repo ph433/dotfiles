@@ -1053,6 +1053,23 @@ ResourcePref resources[] = {
 };
 #endif // XRESOURCES_PATCH
 
+#if MFACT_OR_FLOATPOS_PATCH
+typedef struct {
+    const char *floatpos;
+    float mfact;
+} DualArg;
+
+static const DualArg preset_alt_s = {
+    .floatpos = "0X 19Y 1054W 1179H",
+    .mfact    = -0.05
+};
+
+static const DualArg preset_alt_f = {
+    .floatpos = "1056X 19Y 862W 1179H",
+    .mfact    = +0.05
+};
+#endif
+
 static const Key keys[] = {
 	/* modifier                     key            function                argument */
 	{ Mod4Mask,                     XK_minus,      spawn,                  {.v = downvol } },
@@ -1136,8 +1153,13 @@ static const Key keys[] = {
 	{ MODKEY|ControlMask,           XK_i,          incnstack,              {.i = +1 } },
 	{ MODKEY|ControlMask,           XK_u,          incnstack,              {.i = -1 } },
 	#endif // FLEXTILE_DELUXE_LAYOUT
+	#if MFACT_OR_FLOATPOS_PATCH
+	{ MODKEY,                       XK_s,          mfact_or_floatpos,      {.v = &preset_alt_s} },
+	{ MODKEY,                       XK_f,          mfact_or_floatpos,      {.v = &preset_alt_f} },
+	#else
 	{ MODKEY,                       XK_s,          setmfact,               {.f = -0.05} },
 	{ MODKEY,                       XK_f,          setmfact,               {.f = +0.05} },
+	#endif
 	#if CFACTS_PATCH
 	{ MODKEY,                       XK_d,          setcfact,               {.f = +0.25} },
 	{ MODKEY,                       XK_e,          setcfact,               {.f = -0.25} },
