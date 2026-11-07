@@ -22,6 +22,23 @@ vis.events.subscribe(vis.events.INIT, function()
 	vis:map(vis.modes.NORMAL, ' ', function()
 		vis:insert(' ')
 	end, 'Chèn dấu cách')
+	-- Xử lý phím Mũi tên Lên
+	vis:map(vis.modes.NORMAL, "<Up>", function()
+	    local count = vis.count
+	    vis.count = nil
+	    local sel = vis.win.selection
+	    local line, col = sel.line, sel.col
+	    local target = math.max(1, line - (count or 1))
+	    sel:to(target, col)
+	end)
+	vis:map(vis.modes.NORMAL, "<Down>", function()
+        local count = vis.count
+        vis.count = nil
+        local sel = vis.win.selection
+        local line, col = sel.line, sel.col
+        local target = line + (count or 1)
+        sel:to(target, col)
+    end)
 end)
 
 -- 2. Cấu hình giao diện cửa sổ (Chạy mỗi khi mở file)
