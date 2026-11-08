@@ -1,0 +1,73 @@
+diff --git a/sam.c b/sam.c
+index 4a0089e5..1c3a0c8f 100644
+--- a/sam.c
++++ b/sam.c
+@@ -129,6 +129,7 @@ static bool cmd_vsplit(Vis*, Win*, Command*, const char *argv[], Selection*, Fil
+ static bool cmd_new(Vis*, Win*, Command*, const char *argv[], Selection*, Filerange*);
+ static bool cmd_vnew(Vis*, Win*, Command*, const char *argv[], Selection*, Filerange*);
+ static bool cmd_wq(Vis*, Win*, Command*, const char *argv[], Selection*, Filerange*);
++static bool cmd_wqb(Vis*, Win*, Command*, const char *argv[], Selection*, Filerange*);
+ static bool cmd_earlier_later(Vis*, Win*, Command*, const char *argv[], Selection*, Filerange*);
+ static bool cmd_help(Vis*, Win*, Command*, const char *argv[], Selection*, Filerange*);
+ static bool cmd_map(Vis*, Win*, Command*, const char *argv[], Selection*, Filerange*);
+@@ -252,6 +253,9 @@ static const CommandDef vis_sam_command_definitions[] = {
+ 	}, {
+ 		str8_comp("wq"), VIS_HELP("Write file and quit")
+ 		CMD_ARGV|CMD_FORCE|CMD_ONCE|CMD_ADDRESS_ALL|CMD_DESTRUCTIVE, 0, cmd_wq
++	}, {
++		str8_comp("wqb"), VIS_HELP("Write file in background and quit")
++		CMD_ARGV|CMD_FORCE|CMD_ONCE|CMD_ADDRESS_ALL|CMD_DESTRUCTIVE, 0, cmd_wqb
+ 	}, {
+ 		str8_comp("earlier"), VIS_HELP("Go to older text state")
+ 		CMD_ARGV|CMD_ONCE|CMD_ADDRESS_NONE, 0, cmd_earlier_later
+diff --git a/vis-cmds.c b/vis-cmds.c
+index 35e4d2d9..55881c1a 100644
+--- a/vis-cmds.c
++++ b/vis-cmds.c
+@@ -370,6 +370,46 @@ static bool cmd_wq(Vis *vis, Win *win, Command *cmd, const char *argv[], Selecti
+ 	return false;
+ }
+ 
++static bool cmd_wqb(Vis *vis, Win *win, Command *cmd, const char *argv[], Selection *sel, Filerange *range) {
++    if (!win)
++        return false;
++    
++    File *file = win->file;
++    if (file->filepath.length <= 0 || !text_modified(file->text)) {
++        return cmd_wq(vis, win, cmd, argv, sel, range);
++    }
++
++    pid_t pid = fork();
++    if (pid < 0) {
++        return cmd_wq(vis, win, cmd, argv, sel, range); // Fallback nếu fork lỗi
++    }
++
++    if (pid == 0) {
++        // ==========================================
++        // TIẾN TRÌNH CON: Chỉ ghi file (dùng hàm cmd_write gốc)
++        // ==========================================
++        signal(SIGHUP, SIG_IGN);
++        signal(SIGINT, SIG_IGN);
++        signal(SIGTERM, SIG_IGN);
++
++        // Đóng cổng I/O để không in rác
++        close(STDIN_FILENO);
++        close(STDOUT_FILENO);
++        close(STDERR_FILENO);
++
++        // Gọi thẳng hàm cmd_write gốc của vis!
++        // Truyền argv để nó biết đường dẫn file cần lưu
++        cmd_write(vis, win, cmd, argv, sel, range);
++        
++        _exit(EXIT_SUCCESS);
++    } else {
++        // ==========================================
++        // TIẾN TRÌNH CHA: Đánh dấu đã lưu và thoát ngay
++        // ==========================================
++        text_mark_current_revision(file->text);
++        return vis_cmd_quit(vis, win, cmd, (const char*[]){argv[0], NULL}, sel, range);
++    }
++}
+ static bool cmd_earlier_later(Vis *vis, Win *win, Command *cmd, const char *argv[], Selection *sel, Filerange *range) {
+ 	if (!win)
+ 		return false;
