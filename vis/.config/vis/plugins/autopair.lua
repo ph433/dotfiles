@@ -1,111 +1,93 @@
 require('vis')
 
-local brackets = {
-	["("] = "()",
-	["{"] = "{}",
-	["["] = "[]",
-	-- ["<"] = "<>",
-	["'"] = "''",
-	['"'] = '""',
-	['`'] = '``',
-};
+local open = {
+	['('] = ')', ['['] = ']', ['{'] = '}',
+	['"'] = '"', ["'"] = "'", ['`'] = '`',
+	-- ['<'] = '>',  -- để tắt cho C/C++ (#include <...>, a < b)
+}
 
-local closed = {
-	[")"] = "",
-	["}"] = "",
-	["]"] = "",
-	[">"] = "",
-	["'"] = "",
-	['"'] = "",
-	["`"] = "",
-};
+local close = {}
+for _, c in pairs(open) do close[c] = true end
 
-local remove = {
-	["()"] = "",
-	["{}"] = "",
-	["[]"] = "",
-	["<>"] = "",
-	["''"] = "",
-	['""'] = "",
-	['``'] = "",
-};
-
-function is_bracket_or_empty(char)
-	return 	char == ' ' or
-		char == '\n' or
-		brackets[char] ~= nil or
-		closed[char] ~= nil
+-- chỉ tự đóng cặp khi phía sau là khoảng trắng / cuối dòng / ký tự đóng
+local function can_pair(c)
+	return c == nil or c == '' or c:match('[%s%)%]%}>]') ~= nil
 end
 
 vis.events.subscribe(vis.events.INPUT, function(key)
-	local file = vis.win.file
-	local cursor = vis.win.selection.pos
-	local next = file:content(cursor, 1)
-	-- closed bracket already exists, skip
-	if key == next and closed[next] ~= nil then
-		vis:feedkeys('<Right>')
+	local win = vis.win
+	if not win then return end
+	local file, sel = win.file, win.selection
+	local pos = sel.pos
+	if not pos then return end
+	local after = file:content(pos, 1)
+
+	-- gõ đúng ký tự đóng đã có sẵn -> nhảy qua
+	if close[key] and after == key then
+		sel.pos = pos + 1
 		return true
 	end
 
-	local result = brackets[key]
-	if result ~= nil and is_bracket_or_empty(next) then
-		vis:insert(result)
-		vis:feedkeys('<Left>')
+	local closing = open[key]
+	if closing and can_pair(after) then
+		file:insert(pos, key .. closing)
+		sel.pos = pos + 1
 		return true
 	end
+	-- return nil -> vis chèn phím như bình thường
 end)
 
-vis:map(vis.modes.INSERT, "<Backspace>", function(keys)
-	local cursor = vis.win.selection.pos
+vis:map(vis.modes.INSERT, '<Backspace>', function()
+	local win = vis.win
+	local file, sel = win.file, win.selection
+	local pos = sel.pos
+	if not pos or pos == 0 then return 0 end
 
-	if cursor == 0 then
-		return 1
-	end
+	local before = file:content(pos - 1, 1)
+	local after  = file:content(pos, 1)
+	local n = (open[before] and open[before] == after) and 2 or 1
 
-	local file = vis.win.file
-	local prev = file:content(cursor-1, 2)
-
-	-- Workaround until https://github.com/martanne/vis/issues/739 is solved
-	vis:feedkeys("<Left>")
-	-- Check if whole bracket pair is to be removed
-	if prev ~= nil then
-		local result = remove[prev]
-		if result ~= nil then
-			vis:feedkeys("<Delete>")
-		end
-	end
-
-	vis:feedkeys("<Delete>")
-	return 1
-end, "Removes the previous character (and closed brackets, if empty)")
+	file:delete(pos - 1, n)
+	sel.pos = pos - 1
+	return 0                       -- KHÔNG return 1 (sẽ nuốt phím sau)
+end, 'Xoá ký tự trước con trỏ (xoá cả cặp rỗng)')
 
 vis:map(vis.modes.INSERT, '<Enter>', function()
-	local file = vis.win.file
-	local cursor = vis.win.selection.pos
-	-- Lấy 2 ký tự: Dấu mở ngoặc (bên trái) và dấu đóng ngoặc (ngay tại con trỏ)
-	local prev = file:content(cursor - 1, 2)
+	local win = vis.win
+	local file, sel = win.file, win.selection
+	local pos = sel.pos
+	if not pos then return 0 end
 
-	-- Danh sách các cặp ngoặc
-	local brackets = { ["()"] = 1, ["{}"] = 1, ["[]"] = 1 }
+	local before = pos > 0 and file:content(pos - 1, 1) or nil
+	local after  = file:content(pos, 1)
 
-	if prev ~= nil and brackets[prev] then
-		-- Nếu 2 ký tự trước là cặp ngoặc (ví dụ "{}")
-		local close_char = prev:sub(2, 2) -- Lấy ký tự thứ 2 (dấu đóng)
-		
-		-- 1. Chèn xuống dòng và dấu đóng ngoặc tương ứng
-		vis:insert("\n\n" .. close_char)
-		
-		-- 2. Di chuyển con trỏ lên dòng giữa
-		vis:feedkeys('<Up><End>')
-		
-		-- 3. Thụt lề (Tab)
-		vis:feedkeys('<Tab>')
-		return true
-	else
-		-- Nếu không phải cặp ngoặc, gọi trực tiếp hành động gốc của phím Enter
-		-- TUYỆT ĐỐI KHÔNG DÙNG vis:feedkeys('<Enter>') Ở ĐÂY ĐỂ TRÁNH LẶP VÔ HẠN
-		vis:feedkeys('<vis-insert-newline>')
-		return true
+	local indent = ''
+	if vis.options.autoindent then
+		indent = (file.lines[sel.line] or ''):match('^[ \t]*') or ''
 	end
-end, "Smart Enter (xuống dòng + thụt lề nếu trong ngoặc)")
+	local unit = win.options.expandtab
+		and string.rep(' ', win.options.tabwidth or 8) or '\t'
 
+	local text, cur
+	if (before == '(' or before == '[' or before == '{') and open[before] == after then
+		text = '\n' .. indent .. unit .. '\n' .. indent
+		cur  = pos + 1 + #indent + #unit
+	else
+		text = '\n' .. indent          -- luôn copy indent, kể cả dòng trống
+		cur  = pos + #text
+	end
+
+	-- đừng để con trỏ rơi vào "dòng ma" sau \n cuối file (như vis_insert_nl làm)
+	local eof     = pos == file.size
+	local prev_nl = pos > 0 and file:content(pos - 1, 1) == '\n'
+	file:insert(pos, text)
+	if eof then
+		if prev_nl then cur = pos else file:insert(file.size, '\n') end
+	end
+	sel.pos = cur
+
+	-- vis chỉ gọt indent lúc Esc khi phím ngay trước là <Enter>.
+	-- <vis-nop> = "Ignore key, do nothing" -> cắt chuỗi đó, giữ nguyên indent.
+	vis:feedkeys('<vis-nop>')
+	return 0
+end, 'Enter thông minh + giữ indent')
