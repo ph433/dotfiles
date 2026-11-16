@@ -4,7 +4,9 @@ local M = {}
 function M.setup()
 	-- 0. Chỉnh sửa nhanh trong Normal & Visual mode (Xóa, xuống dòng, chèn dấu cách)
 	vis:map(vis.modes.NORMAL, '<Backspace>', 'X', 'Delete character before cursor')
+	vis:map(vis.modes.NORMAL, '<C-h>', 'db', 'Delete word backwards')
 	vis:map(vis.modes.NORMAL, '<Delete>', 'x', 'Delete character under cursor')
+	vis:map(vis.modes.NORMAL, '<M-d>', 'dw', 'Delete word forward')
 	vis:map(vis.modes.NORMAL, '<Enter>', '<vis-insert-newline>', 'Insert newline')
 	vis:map(vis.modes.NORMAL, ' ', function() vis:insert(' ') end, 'Insert space')
 
@@ -13,7 +15,10 @@ function M.setup()
 
 	-- 1. Copy / Paste hệ thống (Ctrl+C, Ctrl+V)
 	vis:map(vis.modes.VISUAL, '<C-c>', function() vis:feedkeys('"+y') end, 'Copy to system clipboard')
-	vis:map(vis.modes.NORMAL, '<C-v>', function() vis:feedkeys('"+p') end, 'Paste from system clipboard')
+	vis:map(vis.modes.NORMAL, '<C-c>', function() vis:feedkeys('"+yy') end, 'Select line content')
+	vis:map(vis.modes.VISUAL, '<C-x>', function() vis:feedkeys('"+d') end, 'Cut to system clipboard')
+	vis:map(vis.modes.NORMAL, '<C-x>', function() vis:feedkeys('<C-n>') end, 'Select next match / Add cursor')
+	vis:map(vis.modes.NORMAL, '<C-v>', function() vis:feedkeys('"+P') end, 'Paste from system clipboard')
 	vis:map(vis.modes.VISUAL, '<C-v>', function() vis:feedkeys('"+p') end, 'Paste over selection from system clipboard')
 	
 	-- 2. Undo / Redo (Ctrl+Z, Ctrl+Y)
