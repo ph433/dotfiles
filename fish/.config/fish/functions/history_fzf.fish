@@ -5,8 +5,8 @@ function history_fzf -d "Tìm history full màn hình bằng fzf"
     # 2. Cấu hình fzf
     set -l query (commandline -b)
     set -l fzf_opts \
-        --layout=default \
-        --border \
+        --read0 \
+        --print0 \
         --prompt="History > " \
         --expect=right \
         --tiebreak=index \
@@ -17,29 +17,20 @@ function history_fzf -d "Tìm history full màn hình bằng fzf"
         set -a fzf_opts --query "$query"
     end
     
-    set -l output (history | awk '!seen[$0]++' | fzf $fzf_opts)
-    # set -l output (history | fzf $fzf_opts)
+    history search -z | fzf $fzf_opts | begin
+        read -z -l key
+        read -z -l selection
 
-    # Nếu không chọn gì (nhấn Esc), thoát
-    if test (count $output) -lt 2
-        commandline -f repaint
-        return
+        # Nếu nhấn Esc hoặc không có lựa chọn
+        if test -z "$key" -a -z "$selection"
+            return
+        end
+
+        if test "$key" = "right"
+            commandline -r "$selection "
+        else
+            commandline -r "$selection"
+            commandline -f execute
+        end
     end
-
-    set -l pressed_key $output[1]
-    set -l selected_command $output[2]
-
-    # 3. Xử lý theo phím bấm
-    if test "$pressed_key" = "right"
-        # BẮT BUỘC: Ghi trực tiếp bản ghi vào file history của Fish
-        set -l now (date +%s)
-        echo "- cmd: $selected_command" >> ~/.local/share/fish/fish_history
-        echo "  when: $now" >> ~/.local/share/fish/fish_history
-        commandline -r (string trim -- "$selected_command")
-    else
-        # Phím Enter (hoặc mặc định): Dán lệnh và thực thi ngay
-        commandline -r "$selected_command"
-        commandline -f execute
-    end
-    commandline -f repaint
 end
