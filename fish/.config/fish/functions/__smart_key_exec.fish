@@ -1,7 +1,7 @@
 function __smart_key_exec --description "Gõ phím tắt thông minh cho Fish Shell"
     # Thêm [1] để đảm bảo luôn lấy giá trị đầu tiên (số nguyên duy nhất)
     set -l cursor_pos (commandline -C)[1]
-    set -l cmd_len (string length -- (commandline))[1]
+    set -l cmd_len (__cmd_len)
     set -l key $argv[1]
     set -l target_cmd $argv[2]
     set -l current_cmd (commandline | string trim)
@@ -57,18 +57,6 @@ function __smart_key_exec --description "Gõ phím tắt thông minh cho Fish Sh
             case up
                 history_fzf
             case 'end'
-                if test "$cursor_pos" -eq "$cmd_len"
-                    __fzf_search_directory_custom
-                else
-                    commandline -f end-of-line
-                end
-            case home
-                if test "$cursor_pos" -eq 0
-                    __fzf_find_files_custom
-                else
-                    commandline -f beginning-of-line
-                end
-            case right
                # Sửa lại logic test an toàn
                if test "$cursor_pos" -eq "$cmd_len"
                    # 1. Lưu lại nội dung buffer hiện tại
@@ -80,12 +68,29 @@ function __smart_key_exec --description "Gõ phím tắt thông minh cho Fish Sh
         
                    # 3. Kiểm tra xem sau khi bấm accept thì buffer có dài thêm ra không
                    if test (string length -- (commandline))[1] -eq "$old_len"
-                       fzfrecentdir
+                       __fzf_search_directory_custom
                    end
                else
-                   # Nếu đang ở giữa dòng -> Tiến con trỏ sang phải 1 ký tự
-                   commandline -f forward-char
+                   commandline -f end-of-line
                end               
+            case home
+                if test "$cursor_pos" -eq 0
+                    __fzf_find_files_custom
+                else
+                    commandline -f beginning-of-line
+                end
+            case right
+            
+               # Sửa lại logic test an toàn
+               if test "$cursor_pos" -eq "$cmd_len"
+                    commandline -f forward-bigword   # nhánh 'end' thì dùng accept-autosuggestion
+
+                    if test (__cmd_len) -eq "$cmd_len"
+                        fzfrecentdir                 # nhánh 'end' thì dùng __fzf_search_directory_custom
+                    end
+                else
+                    commandline -C (math $cursor_pos + 1)
+                end
             case left
                 if test "$cursor_pos" -eq 0
                     fzfrecent
@@ -93,11 +98,12 @@ function __smart_key_exec --description "Gõ phím tắt thông minh cho Fish Sh
                     commandline -f backward-char
                 end
             case space
+                commandline -f expand-abbr
                 commandline -i ' '
             case enter
                 commandline -f execute
             case ctrl-enter
-                commandline -f forward-bigword
+                commandline -f accept-autosuggestion execute
             case delete
                 commandline -f delete-char
             case backspace
@@ -114,4 +120,10 @@ function __smart_key_exec --description "Gõ phím tắt thông minh cho Fish Sh
                 commandline -i "$key"
         end
     end
+end
+
+function __cmd_len
+    set -l buf (commandline | string collect --no-trim-newlines)
+    # commandline in thêm 1 ký tự newline ở cuối nên phải trừ đi
+    math (string length -- "$buf") - 1
 end

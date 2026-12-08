@@ -28,7 +28,7 @@ function __fzf_file_recent --description "Fuzzy find recent files with keybinds"
         nvim "$file"
     else if test "$key_pressed" = "right"
         commandline -i (string escape -- "$file")" "
-        fish -c 'log_recent_file $argv[1]' -- "$file" >/dev/null 2>&1 &
+        fish -c 'log_recent_file $argv[1]' -- "$file" &
         fzf_score_file.sh "$file" >/dev/null 2>&1 &
     end
 
