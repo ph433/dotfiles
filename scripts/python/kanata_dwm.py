@@ -46,8 +46,8 @@ def determine_layer(win_class, win_title):
         return "mod_nvim"
     if wt.startswith("nvim") or " nvim " in wt:
         return "mod_nvim"
-    if "python" in wt:
-        return "base"
+    if "hx" in wt:
+        return "mod_nvim"
 
     # 2. KIỂM TRA CLASS
     if "firefox" in wc:

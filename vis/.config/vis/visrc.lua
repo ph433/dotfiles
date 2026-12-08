@@ -1,44 +1,37 @@
 require('vis')
 require('plugins/autopair')
+local smart_space = require('spacetabmovnN')
+local my_keymaps = require('my_keymaps')
 -- 1. Cấu hình toàn cục và phím tắt (Chạy 1 lần khi khởi động)
 vis.events.subscribe(vis.events.INIT, function()
-	vis:map(vis.modes.NORMAL, '<C-v>', function()
-		vis:feedkeys('"+p')
-	end, 'Paste from system clipboard')
-	vis:map(vis.modes.VISUAL, '<C-v>', function()
-		vis:feedkeys('"+p')
-	end, 'Paste from system clipboard')
-	vis:map(vis.modes.VISUAL, '<C-c>', function()
-		vis:feedkeys('"+y')
-	end, 'My Copy to system clipboard')
-	
-	-- Chế độ NORMAL
-	vis:map(vis.modes.NORMAL, '<Backspace>', 'X')
-	vis:map(vis.modes.NORMAL, '<Delete>', 'x')
-	-- Chế độ VISUAL
-	vis:map(vis.modes.VISUAL, '<Backspace>', 'd')
-	vis:map(vis.modes.VISUAL, '<Delete>', 'x')
-	vis:map(vis.modes.NORMAL, '<Enter>', '<vis-insert-newline>', 'Insert newline')
-	vis:map(vis.modes.NORMAL, ' ', function()
-		vis:insert(' ')
-	end, 'Chèn dấu cách')
+	my_keymaps.setup()
+	smart_space.setup({
+        clear_key = '<Escape>'
+    })
 	-- Xử lý phím Mũi tên Lên
 	vis:map(vis.modes.NORMAL, "<Up>", function()
 	    local count = vis.count
 	    vis.count = nil
+	    if not count or count <= 1 then
+	        vis:feedkeys("k")        -- nhanh, không đếm dòng
+	        return
+	    end
 	    local sel = vis.win.selection
 	    local line, col = sel.line, sel.col
-	    local target = math.max(1, line - (count or 1))
-	    sel:to(target, col)
+	    sel:to(math.max(1, line - count), col)
 	end)
+
 	vis:map(vis.modes.NORMAL, "<Down>", function()
-        local count = vis.count
-        vis.count = nil
-        local sel = vis.win.selection
-        local line, col = sel.line, sel.col
-        local target = line + (count or 1)
-        sel:to(target, col)
-    end)
+	    local count = vis.count
+	    vis.count = nil
+	    if not count or count <= 1 then
+	        vis:feedkeys("j")
+	        return
+	    end
+	    local sel = vis.win.selection
+	    local line, col = sel.line, sel.col
+	    sel:to(line + count, col)
+	end)
 end)
 
 -- 2. Cấu hình giao diện cửa sổ (Chạy mỗi khi mở file)
@@ -47,6 +40,7 @@ vis.events.subscribe(vis.events.WIN_OPEN, function(win)
 	win.options.relativenumbers = true
 	win.options.showtabs = true
 	vis:command('set autoindent')
+	vis:command('set expandtab on')
 	vis:command('set tabwidth 4')
 end)
 
@@ -73,3 +67,21 @@ vis.events.subscribe(vis.events.WIN_CLOSE, function(win)
         f:close()
     end
 end)
+
+require('vis')
+
+vis:command_register("lua", function(argv, force, win, selection, range)
+    local code = table.concat(argv, " ")
+    local func, err = load(code)
+    if not func then
+        vis:info(err)
+        return false
+    end
+    local ok, res = pcall(func)
+    if not ok then
+        vis:info(res)
+        return false
+    end
+    return true
+end, "Thực thi mã Lua trực tiếp")
+

@@ -12,6 +12,7 @@ xinput set-prop "FTCS0038:00 2808:0106 Touchpad" "libinput Tapping Enabled" 1 &
 # --- KHỞI ĐỘNG CÁC ỨNG DỤNG CHẠY NGẦM HỆ THỐNG ---
 # 1. Bật bộ gõ tiếng Việt Fcitx5
 fcitx5 -d &
+clipmenud &
 slstatus &
 # 2. Bật quản lý Clipboard CopyQ
 copyq &
@@ -25,6 +26,6 @@ kanata-notify.sh &
 
 # --- Chọn Window Manager để quẩy ở đây ---
 
-exec dwm       # Nếu muốn vào dwm
+exec dwm > /tmp/dwm.log 2>&1       # Nếu muốn vào dwm
 # exec i3      # Nếu muốn vào i3 (bỏ dấu # ở đầu để kích hoạt)
-# exec cinnamon-session # Nếu muốn vào Cinnamon
+#exec cinnamon-session # Nếu muốn vào Cinnamon

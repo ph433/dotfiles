@@ -1,0 +1,899 @@
+vis v0.9-430-g5d9dfc16 (PID: 59207)
+
+ Modes
+
+  NORMAL            	
+  OPERATOR-PENDING  	
+  VISUAL            	
+  VISUAL-LINE       	
+  INSERT            	
+  REPLACE           	
+
+ NORMAL
+
+  "                 	Use given register for next operator
+  #                 	Move cursor to previous occurrence of the word under cursor
+  $                 	Move cursor to end of the line
+  %                 	Move to count % of file or matching item
+  &                 	Intersect with selections from mark
+  '                 	Use given mark for next action
+  (                 	Move cursor sentence backward
+  )                 	Move cursor sentence forward
+  *                 	Move cursor to next occurrence of the word under cursor
+  +                 	j^
+  ,                 	Repeat latest to/till motion but in opposite direction
+  -                 	k^
+  .                 	Repeat latest editor command
+  /                 	Search forward
+  0                 	Count specifier
+  1                 	Count specifier
+  2                 	Count specifier
+  3                 	Count specifier
+  4                 	Count specifier
+  5                 	Count specifier
+  6                 	Count specifier
+  7                 	Count specifier
+  8                 	Count specifier
+  9                 	Count specifier
+  :                 	Show editor command line prompt
+  ;                 	Repeat latest to/till motion
+  <                 	Shift left operator
+  <C-a>             	Increment number
+  <C-b>             	<PageUp>
+  <C-c>             	Remove count selection column
+  <C-d>             	Move to the next selection
+  <C-e>             	Slide window content upwards
+  <C-f>             	<PageDown>
+  <C-j>             	Create a new selection on the line below
+  <C-k>             	Create a new selection on the line above
+  <C-l>             	Remove all but the count selection column
+  <C-n>             	viw
+  <C-p>             	Remove primary selection
+  <C-r>             	Redo last change
+  <C-u>             	Move to the previous selection
+  <C-w>c            	<vis-prompt-show>q<Enter>
+  <C-w>h            	<C-w>k
+  <C-w>j            	Focus next window
+  <C-w>k            	Focus previous window
+  <C-w>l            	<C-w>j
+  <C-w>n            	<vis-prompt-show>open<Enter>
+  <C-w>s            	<vis-prompt-show>split<Enter>
+  <C-w>v            	<vis-prompt-show>vsplit<Enter>
+  <C-x>             	Decrement number
+  <C-y>             	Slide window content downwards
+  <C-z>             	Suspend the editor
+  <Down>            	Move cursor line downwards
+  <End>             	Move cursor to end of the line
+  <Escape>          	Reset count or remove all non-primary selections
+  <F1>              	<vis-prompt-show>help<Enter>
+  <Home>            	Move cursor to first character of the line
+  <Left>            	Move cursor left, to the previous character
+  <M-C-j>           	Create a new selection on the line below the last selection
+  <M-C-k>           	Create a new selection on the line above the first selection
+  <PageDown>        	Scroll window pages forwards (downwards)
+  <PageUp>          	Scroll window pages backwards (upwards)
+  <Right>           	Move cursor right, to the next character
+  <S-Left>          	Move cursor WORDS backwards
+  <S-PageDown>      	Scroll window half pages forwards (downwards)
+  <S-PageUp>        	Scroll window half pages backwards (upwards)
+  <S-Right>         	Move cursor WORDS forwards
+  <S-Tab>           	Right-align all selections by inserting spaces
+  <Tab>             	Try to align all selections on the same column
+  <Up>              	Move cursor line upwards
+  =                 	<vis-prompt-show>|fmt<Enter>
+  >                 	Shift right operator
+  ?                 	Search backward
+  @                 	Replay macro, execute the content of the given register
+  A                 	Append text after the end of the line
+  B                 	Move cursor WORDS backwards
+  C                 	c$
+  D                 	d$
+  E                 	Move cursor forward to the end of WORD
+  F                 	To the first occurrence of character to the left on the current line
+  G                 	Move cursor to given line (defaults to last)
+  H                 	Move cursor to top line of the window
+  I                 	Insert text before the first non-blank in the line
+  J                 	Join selected lines
+  L                 	Move cursor to bottom line of the window
+  M                 	Restore selections from mark
+  N                 	Move cursor to previous match in backward direction
+  O                 	Begin a new line above the cursor
+  P                 	Put text before the cursor
+  R                 	Enter replace mode
+  S                 	^c$
+  T                 	Till after the occurrence of character to the left on the current line
+  V                 	Enter linewise visual mode
+  W                 	Move cursor WORDS forwards
+  X                 	dh
+  Y                 	y$
+  ZQ                	<vis-prompt-show>q!<Enter>
+  ZZ                	<vis-prompt-show>wq<Enter>
+  [(                	Move cursor to the opening parenthesis inside a pair of parentheses
+  [{                	Move cursor to the opening curly brace in a block
+  \                 	Subtract selections from mark
+  ])                	Move cursor to the closing parenthesis inside a pair of parentheses
+  ]}                	Move cursor to the closing curly brace in a block
+  ^                 	Move cursor to first non-blank character of the line
+  _                 	Remove leading and trailing white space from selections
+  a                 	Append text after the cursor
+  b                 	Move cursor words backwards
+  c                 	Change operator
+  d                 	Delete operator
+  e                 	Move cursor forward to the end of word
+  f                 	To the first occurrence of character to the right on the current line
+  g$                	Move cursor to end of screen/display line
+  g+                	Goto newer text state
+  g-                	Goto older text state
+  g0                	Move cursor to beginning of screen/display line
+  g8                	Show UTF-8 encoded codepoint(s) of character under cursor
+  g<                	Go to older cursor position in jump list
+  g>                	Go to newer cursor position in jump list
+  gE                	Move cursor backwards to the end of WORD
+  gH                	Move count bytes to the left
+  gJ                	Join selected lines, remove white space
+  gL                	Move count bytes to the right
+  gN                	vgN
+  gU                	<vis-prompt-show>|awk '{printf "%s", toupper($0)}'<Enter>
+  g_                	Move cursor to last non-blank character of the line
+  ga                	Show Unicode codepoint(s) of character under cursor
+  ge                	Move cursor backwards to the end of word
+  gg                	Move cursor to given line (defaults to first)
+  gh                	Move to the previous Unicode codepoint
+  gj                	Move cursor screen/display line downwards
+  gk                	Move cursor screen/display line upwards
+  gl                	Move to the next Unicode codepoint
+  gm                	Move cursor to middle of screen/display line
+  gn                	vgn
+  go                	Move to absolute byte position
+  gs                	Save current selections in jump list
+  gu                	<vis-prompt-show>|awk '{printf "%s", tolower($0)}'<Enter>
+  gv                	v'^M
+  g|                	Move cursor to given column of current line
+  g~                	<vis-prompt-show>|tr '[:lower:][:upper:]' '[:upper:][:lower:]'<Enter>
+  h                 	Move cursor left, to the previous character
+  i                 	Enter insert mode
+  j                 	Move cursor line downwards
+  k                 	Move cursor line upwards
+  l                 	Move cursor right, to the next character
+  m                 	Save currently active selections to mark
+  n                 	Move cursor to next match in forward direction
+  o                 	Begin a new line below the cursor
+  p                 	Put text after the cursor
+  q                 	Record macro into given register
+  r                 	Replace the character under the cursor
+  s                 	cl
+  t                 	Till before the occurrence of character to the right on the current line
+  u                 	Undo last change
+  v                 	Enter characterwise visual mode
+  w                 	Move cursor words forwards
+  x                 	Delete the next character
+  y                 	Yank operator
+  zb                	Redraw cursor line at the bottom of the window
+  zt                	Redraw cursor line at the top of the window
+  zz                	Redraw cursor line at the center of the window
+  {                 	Move cursor paragraph backward
+  |                 	Add selections from mark
+  }                 	Move cursor paragraph forward
+  ~                 	Complement selections
+
+ OPERATOR-PENDING
+
+  "                 	Use given register for next operator
+  #                 	Move cursor to previous occurrence of the word under cursor
+  $                 	Move cursor to end of the line
+  %                 	Move to count % of file or matching item
+  '                 	Use given mark for next action
+  (                 	Move cursor sentence backward
+  )                 	Move cursor sentence forward
+  *                 	Move cursor to next occurrence of the word under cursor
+  +                 	j^
+  ,                 	Repeat latest to/till motion but in opposite direction
+  -                 	k^
+  /                 	Search forward
+  0                 	Count specifier
+  1                 	Count specifier
+  2                 	Count specifier
+  3                 	Count specifier
+  4                 	Count specifier
+  5                 	Count specifier
+  6                 	Count specifier
+  7                 	Count specifier
+  8                 	Count specifier
+  9                 	Count specifier
+  ;                 	Repeat latest to/till motion
+  <                 	Shift left operator
+  <C-z>             	Suspend the editor
+  <Down>            	Move cursor line downwards
+  <End>             	Move cursor to end of the line
+  <Home>            	Move cursor to first character of the line
+  <Left>            	Move cursor left, to the previous character
+  <PageDown>        	Scroll window pages forwards (downwards)
+  <PageUp>          	Scroll window pages backwards (upwards)
+  <Right>           	Move cursor right, to the next character
+  <S-Left>          	Move cursor WORDS backwards
+  <S-PageDown>      	Scroll window half pages forwards (downwards)
+  <S-PageUp>        	Scroll window half pages backwards (upwards)
+  <S-Right>         	Move cursor WORDS forwards
+  <Up>              	Move cursor line upwards
+  =                 	<vis-prompt-show>|fmt<Enter>
+  >                 	Shift right operator
+  ?                 	Search backward
+  B                 	Move cursor WORDS backwards
+  E                 	Move cursor forward to the end of WORD
+  F                 	To the first occurrence of character to the left on the current line
+  G                 	Move cursor to given line (defaults to last)
+  H                 	Move cursor to top line of the window
+  L                 	Move cursor to bottom line of the window
+  M                 	Move cursor to middle line of the window
+  N                 	Move cursor to previous match in backward direction
+  P                 	Put text before the cursor
+  T                 	Till after the occurrence of character to the left on the current line
+  W                 	Move cursor WORDS forwards
+  [(                	Move cursor to the opening parenthesis inside a pair of parentheses
+  [{                	Move cursor to the opening curly brace in a block
+  ])                	Move cursor to the closing parenthesis inside a pair of parentheses
+  ]}                	Move cursor to the closing curly brace in a block
+  ^                 	Move cursor to first non-blank character of the line
+  a"                	A quoted string, including the quotation marks
+  a'                	A single quoted string, including the quotation marks
+  a(                	() block (outer variant)
+  a)                	a(
+  a<                	<> block (outer variant)
+  a<Tab>            	All adjacent lines with the same indentation level as the current one
+  a>                	a<
+  aB                	a{
+  aW                	A WORD leading and trailing whitespace included
+  a[                	[] block (outer variant)
+  a]                	a[
+  a`                	A backtick delimited string (outer variant)
+  ab                	a(
+  al                	The whole line
+  ap                	A paragraph (outer variant)
+  as                	A sentence
+  aw                	A word leading and trailing whitespace included
+  a{                	{} block (outer variant)
+  a}                	a{
+  b                 	Move cursor words backwards
+  c                 	Change operator
+  d                 	Delete operator
+  e                 	Move cursor forward to the end of word
+  f                 	To the first occurrence of character to the right on the current line
+  g$                	Move cursor to end of screen/display line
+  g0                	Move cursor to beginning of screen/display line
+  gE                	Move cursor backwards to the end of WORD
+  gH                	Move count bytes to the left
+  gL                	Move count bytes to the right
+  gN                	The next search match in backward direction
+  gU                	<vis-prompt-show>|awk '{printf "%s", toupper($0)}'<Enter>
+  g_                	Move cursor to last non-blank character of the line
+  ge                	Move cursor backwards to the end of word
+  gg                	Move cursor to given line (defaults to first)
+  gh                	Move to the previous Unicode codepoint
+  gj                	Move cursor screen/display line downwards
+  gk                	Move cursor screen/display line upwards
+  gl                	Move to the next Unicode codepoint
+  gm                	Move cursor to middle of screen/display line
+  gn                	The next search match in forward direction
+  go                	Move to absolute byte position
+  gu                	<vis-prompt-show>|awk '{printf "%s", tolower($0)}'<Enter>
+  g|                	Move cursor to given column of current line
+  g~                	<vis-prompt-show>|tr '[:lower:][:upper:]' '[:upper:][:lower:]'<Enter>
+  h                 	Move cursor left, to the previous character
+  i"                	A quoted string, excluding the quotation marks
+  i'                	A single quoted string, excluding the quotation marks
+  i(                	() block (inner variant)
+  i)                	i(
+  i<                	<> block (inner variant)
+  i<Tab>            	All adjacent lines with the same indentation level as the current one
+  i>                	i<
+  iB                	i{
+  iW                	A WORD leading and trailing whitespace excluded
+  i[                	[] block (inner variant)
+  i]                	i[
+  i`                	A backtick delimited string (inner variant)
+  ib                	i(
+  ii                	Current lexer token
+  il                	The whole line, excluding leading and trailing whitespace
+  ip                	A paragraph
+  is                	A sentence
+  iw                	A word leading and trailing whitespace excluded
+  i{                	{} block (inner variant)
+  i}                	i{
+  j                 	Move cursor line downwards
+  k                 	Move cursor line upwards
+  l                 	Move cursor right, to the next character
+  n                 	Move cursor to next match in forward direction
+  p                 	Put text after the cursor
+  t                 	Till before the occurrence of character to the right on the current line
+  w                 	Move cursor words forwards
+  y                 	Yank operator
+  {                 	Move cursor paragraph backward
+  }                 	Move cursor paragraph forward
+
+ VISUAL
+
+  "                 	Use given register for next operator
+  #                 	Move cursor to previous occurrence of the word under cursor
+  $                 	Move cursor to end of the line
+  %                 	Move to count % of file or matching item
+  &                 	Intersect with selections from mark
+  '                 	Use given mark for next action
+  (                 	Move cursor sentence backward
+  )                 	Move cursor sentence forward
+  *                 	Move cursor to next occurrence of the word under cursor
+  +                 	Rotate selections right
+  ,                 	Repeat latest to/till motion but in opposite direction
+  -                 	Rotate selections left
+  /                 	Search forward
+  0                 	Count specifier
+  1                 	Count specifier
+  2                 	Count specifier
+  3                 	Count specifier
+  4                 	Count specifier
+  5                 	Count specifier
+  6                 	Count specifier
+  7                 	Count specifier
+  8                 	Count specifier
+  9                 	Count specifier
+  :                 	Show editor command line prompt
+  ;                 	Repeat latest to/till motion
+  <                 	<vis-operator-shift-left>gv
+  <C-a>             	Select all regions matching the current selection
+  <C-b>             	<PageUp>
+  <C-c>             	Remove count selection column
+  <C-d>             	Move to the next selection
+  <C-f>             	<PageDown>
+  <C-j>             	<C-d>
+  <C-k>             	<C-u>
+  <C-l>             	Remove all but the count selection column
+  <C-n>             	Select the next region matching the current selection
+  <C-p>             	Remove primary selection
+  <C-u>             	Move to the previous selection
+  <C-x>             	Clear current selection, but select next match
+  <C-z>             	Suspend the editor
+  <Down>            	Move cursor line downwards
+  <End>             	Move cursor to end of the line
+  <Escape>          	Reset count or switch to normal mode
+  <Home>            	Move cursor to first character of the line
+  <Left>            	Move cursor left, to the previous character
+  <PageDown>        	Scroll window pages forwards (downwards)
+  <PageUp>          	Scroll window pages backwards (upwards)
+  <Right>           	Move cursor right, to the next character
+  <S-Left>          	Move cursor WORDS backwards
+  <S-PageDown>      	Scroll window half pages forwards (downwards)
+  <S-PageUp>        	Scroll window half pages backwards (upwards)
+  <S-Right>         	Move cursor WORDS forwards
+  <S-Tab>           	Right-align all selections by inserting spaces
+  <Tab>             	Left-align all selections by inserting spaces
+  <Up>              	Move cursor line upwards
+  =                 	<vis-prompt-show>|fmt<Enter>
+  >                 	<vis-operator-shift-right>gv
+  ?                 	Search backward
+  @                 	Replay macro, execute the content of the given register
+  A                 	Create a new selection at the end of every line covered by selection
+  B                 	Move cursor WORDS backwards
+  E                 	Move cursor forward to the end of WORD
+  F                 	To the first occurrence of character to the left on the current line
+  G                 	Move cursor to given line (defaults to last)
+  H                 	Move cursor to top line of the window
+  I                 	Create a new selection at the start of every line covered by selection
+  J                 	Join selected lines
+  L                 	Move cursor to bottom line of the window
+  M                 	Restore selections from mark
+  N                 	Move cursor to previous match in backward direction
+  P                 	Put text before the cursor
+  T                 	Till after the occurrence of character to the left on the current line
+  U                 	gU<Escape>
+  V                 	Enter linewise visual mode
+  W                 	Move cursor WORDS forwards
+  [(                	Move cursor to the opening parenthesis inside a pair of parentheses
+  [{                	Move cursor to the opening curly brace in a block
+  \                 	Subtract selections from mark
+  ])                	Move cursor to the closing parenthesis inside a pair of parentheses
+  ]}                	Move cursor to the closing curly brace in a block
+  ^                 	Move cursor to first non-blank character of the line
+  _                 	Remove leading and trailing white space from selections
+  a"                	A quoted string, including the quotation marks
+  a'                	A single quoted string, including the quotation marks
+  a(                	() block (outer variant)
+  a)                	a(
+  a<                	<> block (outer variant)
+  a<Tab>            	All adjacent lines with the same indentation level as the current one
+  a>                	a<
+  aB                	a{
+  aW                	A WORD leading and trailing whitespace included
+  a[                	[] block (outer variant)
+  a]                	a[
+  a`                	A backtick delimited string (outer variant)
+  ab                	a(
+  al                	The whole line
+  ap                	A paragraph (outer variant)
+  as                	A sentence
+  aw                	A word leading and trailing whitespace included
+  a{                	{} block (outer variant)
+  a}                	a{
+  b                 	Move cursor words backwards
+  c                 	Change operator
+  d                 	Delete operator
+  e                 	Move cursor forward to the end of word
+  f                 	To the first occurrence of character to the right on the current line
+  g$                	Move cursor to end of screen/display line
+  g0                	Move cursor to beginning of screen/display line
+  g<                	Go to older cursor position in jump list
+  g>                	Go to newer cursor position in jump list
+  gE                	Move cursor backwards to the end of WORD
+  gH                	Move count bytes to the left
+  gJ                	Join selected lines, remove white space
+  gL                	Move count bytes to the right
+  gN                	The next search match in backward direction
+  gU                	<vis-prompt-show>|awk '{printf "%s", toupper($0)}'<Enter>
+  g_                	Move cursor to last non-blank character of the line
+  ge                	Move cursor backwards to the end of word
+  gg                	Move cursor to given line (defaults to first)
+  gh                	Move to the previous Unicode codepoint
+  gj                	Move cursor screen/display line downwards
+  gk                	Move cursor screen/display line upwards
+  gl                	Move to the next Unicode codepoint
+  gm                	Move cursor to middle of screen/display line
+  gn                	The next search match in forward direction
+  go                	Move to absolute byte position
+  gs                	Save current selections in jump list
+  gu                	<vis-prompt-show>|awk '{printf "%s", tolower($0)}'<Enter>
+  g|                	Move cursor to given column of current line
+  g~                	<vis-prompt-show>|tr '[:lower:][:upper:]' '[:upper:][:lower:]'<Enter>
+  h                 	Move cursor left, to the previous character
+  i"                	A quoted string, excluding the quotation marks
+  i'                	A single quoted string, excluding the quotation marks
+  i(                	() block (inner variant)
+  i)                	i(
+  i<                	<> block (inner variant)
+  i<Tab>            	All adjacent lines with the same indentation level as the current one
+  i>                	i<
+  iB                	i{
+  iW                	A WORD leading and trailing whitespace excluded
+  i[                	[] block (inner variant)
+  i]                	i[
+  i`                	A backtick delimited string (inner variant)
+  ib                	i(
+  ii                	Current lexer token
+  il                	The whole line, excluding leading and trailing whitespace
+  ip                	A paragraph
+  is                	A sentence
+  iw                	A word leading and trailing whitespace excluded
+  i{                	{} block (inner variant)
+  i}                	i{
+  j                 	Move cursor line downwards
+  k                 	Move cursor line upwards
+  l                 	Move cursor right, to the next character
+  m                 	Save currently active selections to mark
+  n                 	Move cursor to next match in forward direction
+  o                 	Flip selection, move cursor to other end
+  p                 	Put text after the cursor
+  q                 	Record macro into given register
+  r                 	Replace the character under the cursor
+  s                 	c
+  t                 	Till before the occurrence of character to the right on the current line
+  u                 	gu<Escape>
+  v                 	<Escape>
+  w                 	Move cursor words forwards
+  x                 	d
+  y                 	Yank operator
+  {                 	Move cursor paragraph backward
+  |                 	Add selections from mark
+  }                 	Move cursor paragraph forward
+  ~                 	Complement selections
+
+ INSERT
+
+  <Backspace>       	Delete the previous character
+  <C-a>             	Move cursor to first non-blank character of the line
+  <C-c>             	<Escape>
+  <C-d>             	<vis-operator-shift-left><vis-operator-shift-left>
+  <C-e>             	Move cursor to end of the line
+  <C-h>             	<Backspace>
+  <C-i>             	<Tab>
+  <C-j>             	<vis-insert-verbatim>u000a
+  <C-k>             	Insert digraph
+  <C-m>             	<Enter>
+  <C-n>             	Complete word in file
+  <C-r>             	Insert specified register content
+  <C-t>             	<vis-operator-shift-right><vis-operator-shift-right>
+  <C-u>             	Delete until the start of the current line
+  <C-v>             	Insert Unicode character based on code point
+  <C-w>             	Delete the previous WORD
+  <C-x><C-e>        	Slide window content upwards
+  <C-x><C-f>        	Complete file name
+  <C-x><C-o>        	Complete file name (expands path) or command
+  <C-x><C-y>        	Slide window content downwards
+  <C-z>             	Suspend the editor
+  <Delete>          	Delete the next character
+  <Down>            	Move cursor line downwards
+  <End>             	Move cursor to end of the line
+  <Enter>           	Insert a line break (depending on file type)
+  <Escape>          	Enter normal mode
+  <Home>            	Move cursor to first character of the line
+  <Left>            	Move cursor left, to the previous character
+  <PageDown>        	Scroll window pages forwards (downwards)
+  <PageUp>          	Scroll window pages backwards (upwards)
+  <Right>           	Move cursor right, to the next character
+  <S-Left>          	Move cursor WORDS backwards
+  <S-PageDown>      	Scroll window half pages forwards (downwards)
+  <S-PageUp>        	Scroll window half pages backwards (upwards)
+  <S-Right>         	Move cursor WORDS forwards
+  <S-Tab>           	Left-align all selections by inserting spaces
+  <Tab>             	Insert a tab (might be converted to spaces)
+  <Up>              	Move cursor line upwards
+
+ :-Commands
+
+  ! shell-command                Run the command
+  < shell-command                Replace range by stdout of command
+  > shell-command                Send range to stdin of command
+  X/regexp/ command              Run command on files whose name matches
+  Y/regexp/ command              As `X` but select unmatched files
+  a/text/                        Append text after range
+  c/text/                        Change text in range
+  cd [args...]                   Change directory
+  d                              Delete text in range
+  e[!] [args...]                 Edit file
+  earlier [args...]              Go to older text state
+  g/regexp/ command              If range contains regexp, run command
+  help [args...]                 Show this help
+  i/text/                        Insert text before range
+  langmap[!] [args...]           Map keyboard layout `:langmap <locale-keys> <latin-keys>`
+  later [args...]                Go to newer text state
+  map[!] [args...]               Map key binding `:map <mode> <lhs> <rhs>`
+  map-window[!] [args...]        As `map` but window local
+  new [args...]                  Create new window
+  open [args...]                 Open file
+  p                              Create selection covering range
+  q[!] [args...]                 Quit the current window
+  qall[!] [args...]              Exit vis
+  r [args...]                    Replace range by contents of file
+  s/regexp/text/                 Substitute: use x/pattern/ c/replacement/ instead
+  set [args...]                  Set option
+  split [args...]                Horizontally split window
+  unmap [args...]                Unmap key binding `:unmap <mode> <lhs>`
+  unmap-window [args...]         As `unmap` but window local
+  v/regexp/ command              If range does not contain regexp, run command
+  vnew [args...]                 As `:new` but split vertically
+  vsplit [args...]               Vertically split window
+  w[!] [args...]                 Write range to named file
+  wq[!] [args...]                Write file and quit
+  x/regexp/ command              Set range and run command on each match
+  y/regexp/ command              As `x` but select unmatched text
+  {                              Start of command group
+  | shell-command                Pipe range through command
+  }                              End of command group
+
+ Marks
+
+  a-z General purpose marks
+  '   Default mark
+  ^   Last selections
+
+ Registers
+
+  a-z General purpose registers
+  A-Z Append to corresponding general purpose register
+  "   Unnamed register
+  0   Yank register
+  &   Last regex match
+  1   1st sub-expression match
+  2   2nd sub-expression match
+  3   3rd sub-expression match
+  4   4th sub-expression match
+  5   5th sub-expression match
+  6   6th sub-expression match
+  7   7th sub-expression match
+  8   8th sub-expression match
+  9   9th sub-expression match
+  _   /dev/null register
+  +   System clipboard register, see vis-clipboard(1)
+  *   Primary clipboard register, see vis-clipboard(1)
+  .   Last inserted text
+  /   Last search pattern
+  :   Last :-command
+  !   Last shell command given to either <, >, |, or !
+  #   Register number
+
+ :set command options
+
+  autoindent|ai on|off           Copy leading white space from previous line
+  breakat|brk                    Characters which might cause a word wrap
+  change256colors on|off         Change 256 color palette to support 24bit colors
+  colorcolumn|cc nn              Highlight a fixed column
+  cursorline|cul on|off          Highlight current cursor line
+  escdelay nn                    Milliseconds to wait to distinguish <Escape> from terminal escape sequences
+  expandtab|et on|off            Replace entered <Tab> with `tabwidth` spaces
+  horizon nn                     Number of bytes to consider for syntax highlighting
+  ignorecase|ic on|off           Ignore case when searching
+  layout nn                      Vertical or horizontal window layout
+  loadmethod                     How to load existing files 'auto', 'read' or 'mmap'
+  numbers|nu on|off              Display absolute line numbers
+  numberwidth|nuw nn             Minimum sidebar width
+  relativenumbers|rnu on|off     Display relative line numbers
+  savemethod                     Save method to use for current file 'auto', 'atomic' or 'inplace'
+  shell                          Shell to use for external commands (default: $SHELL, /etc/passwd, /bin/sh)
+  showeof on|off                 Display replacement symbol for lines after the end of the file
+  shownewlines on|off            Display replacement symbol for newlines
+  showspaces on|off              Display replacement symbol instead of a space
+  showtabs on|off                Display replacement symbol for tabs
+  statusbar|sb on|off            Display status bar
+  syntax                         Syntax highlighting lexer to use
+  tabwidth|tw nn                 Number of spaces to display (and insert if `expandtab` is enabled) for a tab
+  theme                          Color theme to use, filename without extension
+  wrapcolumn|wc nn               Wrap lines at minimum of window width and wrapcolumn
+
+ Key binding actions
+
+  vis-append-char-next          	Append text after the cursor
+  vis-append-line-end           	Append text after the end of the line
+  vis-count                     	Count specifier
+  vis-delete-char-next          	Delete the next character
+  vis-delete-char-prev          	Delete the previous character
+  vis-delete-line-begin         	Delete until the start of the current line
+  vis-delete-word-prev          	Delete the previous WORD
+  vis-earlier                   	Goto older text state
+  vis-insert-line-start         	Insert text before the first non-blank in the line
+  vis-insert-newline            	Insert a line break (depending on file type)
+  vis-insert-register           	Insert specified register content
+  vis-insert-tab                	Insert a tab (might be converted to spaces)
+  vis-insert-verbatim           	Insert Unicode character based on code point
+  vis-join-lines                	Join selected lines
+  vis-join-lines-trim           	Join selected lines, remove white space
+  vis-jumplist-next             	Go to newer cursor position in jump list
+  vis-jumplist-prev             	Go to older cursor position in jump list
+  vis-jumplist-save             	Save current selections in jump list
+  vis-later                     	Goto newer text state
+  vis-macro-record              	Record macro into given register
+  vis-macro-replay              	Replay macro, execute the content of the given register
+  vis-mark                      	Use given mark for next action
+  vis-mode-insert               	Enter insert mode
+  vis-mode-normal               	Enter normal mode
+  vis-mode-normal-escape        	Reset count or remove all non-primary selections
+  vis-mode-replace              	Enter replace mode
+  vis-mode-visual-charwise      	Enter characterwise visual mode
+  vis-mode-visual-escape        	Reset count or switch to normal mode
+  vis-mode-visual-linewise      	Enter linewise visual mode
+  vis-motion-bigword-end-next   	Move cursor forward to the end of WORD
+  vis-motion-bigword-end-prev   	Move cursor backwards to the end of WORD
+  vis-motion-bigword-start-next 	Move cursor WORDS forwards
+  vis-motion-bigword-start-prev 	Move cursor WORDS backwards
+  vis-motion-block-end          	Move cursor to the closing curly brace in a block
+  vis-motion-block-start        	Move cursor to the opening curly brace in a block
+  vis-motion-byte               	Move to absolute byte position
+  vis-motion-byte-left          	Move count bytes to the left
+  vis-motion-byte-right         	Move count bytes to the right
+  vis-motion-char-next          	Move cursor right, to the next character
+  vis-motion-char-prev          	Move cursor left, to the previous character
+  vis-motion-codepoint-next     	Move to the next Unicode codepoint
+  vis-motion-codepoint-prev     	Move to the previous Unicode codepoint
+  vis-motion-column             	Move cursor to given column of current line
+  vis-motion-line-begin         	Move cursor to first character of the line
+  vis-motion-line-char-next     	Move cursor right, to the next character on the same line
+  vis-motion-line-char-prev     	Move cursor left,  to the previous character on the same line
+  vis-motion-line-down          	Move cursor line downwards
+  vis-motion-line-end           	Move cursor to end of the line
+  vis-motion-line-finish        	Move cursor to last non-blank character of the line
+  vis-motion-line-first         	Move cursor to given line (defaults to first)
+  vis-motion-line-last          	Move cursor to given line (defaults to last)
+  vis-motion-line-start         	Move cursor to first non-blank character of the line
+  vis-motion-line-up            	Move cursor line upwards
+  vis-motion-paragraph-next     	Move cursor paragraph forward
+  vis-motion-paragraph-prev     	Move cursor paragraph backward
+  vis-motion-parenthesis-end    	Move cursor to the closing parenthesis inside a pair of parentheses
+  vis-motion-parenthesis-start  	Move cursor to the opening parenthesis inside a pair of parentheses
+  vis-motion-percent            	Move to count % of file or matching item
+  vis-motion-screenline-begin   	Move cursor to beginning of screen/display line
+  vis-motion-screenline-down    	Move cursor screen/display line downwards
+  vis-motion-screenline-end     	Move cursor to end of screen/display line
+  vis-motion-screenline-middle  	Move cursor to middle of screen/display line
+  vis-motion-screenline-up      	Move cursor screen/display line upwards
+  vis-motion-search-repeat      	Move cursor to next match
+  vis-motion-search-repeat-backward	Move cursor to previous match in backward direction
+  vis-motion-search-repeat-forward	Move cursor to next match in forward direction
+  vis-motion-search-repeat-reverse	Move cursor to next match in opposite direction
+  vis-motion-search-word-backward	Move cursor to previous occurrence of the word under cursor
+  vis-motion-search-word-forward	Move cursor to next occurrence of the word under cursor
+  vis-motion-sentence-next      	Move cursor sentence forward
+  vis-motion-sentence-prev      	Move cursor sentence backward
+  vis-motion-till-left          	Till after the occurrence of character to the left
+  vis-motion-till-line-left     	Till after the occurrence of character to the left on the current line
+  vis-motion-till-line-right    	Till before the occurrence of character to the right on the current line
+  vis-motion-till-right         	Till before the occurrence of character to the right
+  vis-motion-to-left            	To the first occurrence of character to the left
+  vis-motion-to-line-left       	To the first occurrence of character to the left on the current line
+  vis-motion-to-line-right      	To the first occurrence of character to the right on the current line
+  vis-motion-to-right           	To the first occurrence of character to the right
+  vis-motion-totill-repeat      	Repeat latest to/till motion
+  vis-motion-totill-reverse     	Repeat latest to/till motion but in opposite direction
+  vis-motion-window-line-bottom 	Move cursor to bottom line of the window
+  vis-motion-window-line-middle 	Move cursor to middle line of the window
+  vis-motion-window-line-top    	Move cursor to top line of the window
+  vis-motion-word-end-next      	Move cursor forward to the end of word
+  vis-motion-word-end-prev      	Move cursor backwards to the end of word
+  vis-motion-word-start-next    	Move cursor words forwards
+  vis-motion-word-start-prev    	Move cursor words backwards
+  vis-nop                       	Ignore key, do nothing
+  vis-open-line-above           	Begin a new line above the cursor
+  vis-open-line-below           	Begin a new line below the cursor
+  vis-operator-change           	Change operator
+  vis-operator-delete           	Delete operator
+  vis-operator-shift-left       	Shift left operator
+  vis-operator-shift-right      	Shift right operator
+  vis-operator-yank             	Yank operator
+  vis-prompt-show               	Show editor command line prompt
+  vis-put-after                 	Put text after the cursor
+  vis-put-before                	Put text before the cursor
+  vis-redo                      	Redo last change
+  vis-redraw                    	Redraw current editor content
+  vis-register                  	Use given register for next operator
+  vis-repeat                    	Repeat latest editor command
+  vis-replace-char              	Replace the character under the cursor
+  vis-search-backward           	Search backward
+  vis-search-forward            	Search forward
+  vis-selection-flip            	Flip selection, move cursor to other end
+  vis-selection-new-lines-above 	Create a new selection on the line above
+  vis-selection-new-lines-above-first	Create a new selection on the line above the first selection
+  vis-selection-new-lines-begin 	Create a new selection at the start of every line covered by selection
+  vis-selection-new-lines-below 	Create a new selection on the line below
+  vis-selection-new-lines-below-last	Create a new selection on the line below the last selection
+  vis-selection-new-lines-end   	Create a new selection at the end of every line covered by selection
+  vis-selection-new-match-all   	Select all regions matching the current selection
+  vis-selection-new-match-next  	Select the next region matching the current selection
+  vis-selection-new-match-skip  	Clear current selection, but select next match
+  vis-selection-next            	Move to the next selection
+  vis-selection-prev            	Move to the previous selection
+  vis-selections-align          	Try to align all selections on the same column
+  vis-selections-align-indent-left	Left-align all selections by inserting spaces
+  vis-selections-align-indent-right	Right-align all selections by inserting spaces
+  vis-selections-complement     	Complement selections
+  vis-selections-intersect      	Intersect with selections from mark
+  vis-selections-minus          	Subtract selections from mark
+  vis-selections-remove-all     	Remove all but the primary selection
+  vis-selections-remove-column  	Remove count selection column
+  vis-selections-remove-column-except	Remove all but the count selection column
+  vis-selections-remove-last    	Remove primary selection
+  vis-selections-restore        	Restore selections from mark
+  vis-selections-rotate-left    	Rotate selections left
+  vis-selections-rotate-right   	Rotate selections right
+  vis-selections-save           	Save currently active selections to mark
+  vis-selections-trim           	Remove leading and trailing white space from selections
+  vis-selections-union          	Add selections from mark
+  vis-suspend                   	Suspend the editor
+  vis-textobject-angle-bracket-inner	<> block (inner variant)
+  vis-textobject-angle-bracket-outer	<> block (outer variant)
+  vis-textobject-backtick-inner 	A backtick delimited string (inner variant)
+  vis-textobject-backtick-outer 	A backtick delimited string (outer variant)
+  vis-textobject-bigword-inner  	A WORD leading and trailing whitespace excluded
+  vis-textobject-bigword-outer  	A WORD leading and trailing whitespace included
+  vis-textobject-curly-bracket-inner	{} block (inner variant)
+  vis-textobject-curly-bracket-outer	{} block (outer variant)
+  vis-textobject-indentation    	All adjacent lines with the same indentation level as the current one
+  vis-textobject-line-inner     	The whole line, excluding leading and trailing whitespace
+  vis-textobject-line-outer     	The whole line
+  vis-textobject-paragraph      	A paragraph
+  vis-textobject-paragraph-outer	A paragraph (outer variant)
+  vis-textobject-parenthesis-inner	() block (inner variant)
+  vis-textobject-parenthesis-outer	() block (outer variant)
+  vis-textobject-quote-inner    	A quoted string, excluding the quotation marks
+  vis-textobject-quote-outer    	A quoted string, including the quotation marks
+  vis-textobject-search-backward	The next search match in backward direction
+  vis-textobject-search-forward 	The next search match in forward direction
+  vis-textobject-sentence       	A sentence
+  vis-textobject-single-quote-inner	A single quoted string, excluding the quotation marks
+  vis-textobject-single-quote-outer	A single quoted string, including the quotation marks
+  vis-textobject-square-bracket-inner	[] block (inner variant)
+  vis-textobject-square-bracket-outer	[] block (outer variant)
+  vis-textobject-word-inner     	A word leading and trailing whitespace excluded
+  vis-textobject-word-outer     	A word leading and trailing whitespace included
+  vis-undo                      	Undo last change
+  vis-unicode-info              	Show Unicode codepoint(s) of character under cursor
+  vis-utf8-info                 	Show UTF-8 encoded codepoint(s) of character under cursor
+  vis-window-halfpage-down      	Scroll window half pages forwards (downwards)
+  vis-window-halfpage-up        	Scroll window half pages backwards (upwards)
+  vis-window-next               	Focus next window
+  vis-window-page-down          	Scroll window pages forwards (downwards)
+  vis-window-page-up            	Scroll window pages backwards (upwards)
+  vis-window-prev               	Focus previous window
+  vis-window-redraw-bottom      	Redraw cursor line at the bottom of the window
+  vis-window-redraw-center      	Redraw cursor line at the center of the window
+  vis-window-redraw-top         	Redraw cursor line at the top of the window
+  vis-window-slide-down         	Slide window content downwards
+  vis-window-slide-up           	Slide window content upwards
+
+ Symbolic keys usable for key bindings (prefix with C-, S-, and M- for Ctrl, Shift and Alt respectively)
+
+  ␣ (a literal " " space symbol must be used to refer to <Space>)
+  <Backspace>
+  <Tab>
+  <Enter>
+  <Escape>
+  <DEL>
+  <Up>
+  <Down>
+  <Left>
+  <Right>
+  <Begin>
+  <Find>
+  <Insert>
+  <Delete>
+  <Select>
+  <PageUp>
+  <PageDown>
+  <Home>
+  <End>
+  <Cancel>
+  <Clear>
+  <Close>
+  <Command>
+  <Copy>
+  <Exit>
+  <Help>
+  <Mark>
+  <Message>
+  <Move>
+  <Open>
+  <Options>
+  <Print>
+  <Redo>
+  <Reference>
+  <Refresh>
+  <Replace>
+  <Restart>
+  <Resume>
+  <Save>
+  <Suspend>
+  <Undo>
+  <KP0>
+  <KP1>
+  <KP2>
+  <KP3>
+  <KP4>
+  <KP5>
+  <KP6>
+  <KP7>
+  <KP8>
+  <KP9>
+  <KPEnter>
+  <KPPlus>
+  <KPMinus>
+  <KPMult>
+  <KPDiv>
+  <KPComma>
+  <KPPeriod>
+  <KPEquals>
+
+ Lua paths used to load runtime files (? will be replaced by filename):
+
+  /usr/local/bin/lua/?.lua
+  /usr/local/bin/lua/?/init.lua
+  /tmp/vis-clean/vis/?.lua
+  /tmp/vis-clean/vis/?/init.lua
+  /etc/vis/?.lua
+  /etc/vis/?/init.lua
+  /usr/local/share/vis/?.lua
+  /usr/local/share/vis/?/init.lua
+  /usr/local/share/lua/5.3/?.lua
+  /usr/local/share/lua/5.3/?/init.lua
+  /usr/local/lib/lua/5.3/?.lua
+  /usr/local/lib/lua/5.3/?/init.lua
+  /usr/share/lua/5.3/?.lua
+  /usr/share/lua/5.3/?/init.lua
+
+ Lua paths used to load C libraries (? will be replaced by filename):
+
+  /usr/local/lib/lua/5.3/?.so
+  /usr/lib/x86_64-linux-gnu/lua/5.3/?.so
+  /usr/lib/lua/5.3/?.so
+  /usr/local/lib/lua/5.3/loadall.so
+
+ Compile time configuration
+
+  Curses support:                 	yes
+  Lua support:                    	yes
+  Lua LPeg statically built-in:   	no
+  TRE based regex support:        	no
+  POSIX ACL support:              	yes
+  SELinux support:                	yes

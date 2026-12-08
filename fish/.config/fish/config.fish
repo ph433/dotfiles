@@ -2,10 +2,11 @@ fish_add_path $HOME/.cargo/bin $HOME/.local/bin $HOME/.fzf/bin
 
 if status is-interactive
     alias v=nvim
+    abbr -a '!@' --position anywhere --function __last_arg
     
     set -g fish_greeting ""
     set -gx fzf_fd_opts --type=d --hidden --follow --exclude=.git --color=always
-    
+    stty susp undef
     # Nạp LS_COLORS cho phiên tương tác
     if type -q dircolors
         eval (dircolors -c)
@@ -46,7 +47,7 @@ function log_recent_files --on-event fish_postexec
     set -l cmd $tokens[1]
 
     # 2. Danh sách các lệnh cần theo dõi
-    set -l track_cmds cat bat less more vis nano touch ls eza mkdir
+    set -l track_cmds wc rg grep cat bat less more vis nano touch ls eza mkdir
     
     if contains $cmd $track_cmds
         set -l args $tokens[2..-1]
@@ -86,4 +87,17 @@ function log_recent_files --on-event fish_postexec
             end
         end        
     end
+end
+
+# Ghi mã lỗi sau mỗi lần thực thi lệnh
+function _log_cmd_status --on-event fish_postexec
+    set -l code $status
+    set -l cmd (string trim -- "$argv[1]")
+    if test -n "$cmd"
+        echo "[$code] $cmd" >> ~/.local/share/fish/status_history.log
+    end
+end
+
+function __last_arg
+    string split -n ' ' -- $history[1] | tail -n 1
 end

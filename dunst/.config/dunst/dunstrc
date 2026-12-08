@@ -1,15 +1,17 @@
 [global]
-    # Tắt hiển thị icon (tránh lỗi No icon found)
+    # Tắt hiển thị icon
     icon_position = off
 
-    # 📌 Đổi sang JetBrainsMono Nerd Font (cỡ 14, in đậm)
+    # Font chữ mặc định cho thông báo thường
     font = JetBrainsMono Nerd Font Bold 14
 
-    # Kích thước & Khoảng cách khung thông báo
-    width = (120, 200)
-    height = 40
-    padding = 8
-    horizontal_padding = 12
+    # Mở rộng kích thước để hiển thị đủ nội dung dài
+    width = (120, 400)
+    height = (0, 200)
+
+    padding = 10
+    horizontal_padding = 14
+    format = "<b>%s</b>\n%b"
 
 [kanata-layer]
     stack_tag = "kanata"
@@ -17,3 +19,9 @@
     background = "#282a36"   # Dracula Background
     foreground = "#ff79c6"   # Dracula Pink (Chữ hồng)
     frame_color = "#bd93f9"  # Dracula Purple (Màu viền)
+
+    # Thu nhỏ riêng cho Kanata để khung tự động co gọn lại
+    font = JetBrainsMono Nerd Font Bold 12
+    padding = 6
+    horizontal_padding = 10
+    format = "<b>%s</b>"

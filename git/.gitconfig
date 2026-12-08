@@ -1,7 +1,3 @@
-[include]
-    path = ~/dotfiles/delta/themes.gitconfig
-    path = ~/dotfiles/delta/delta.gitconfig
-
 [user]
     email = aphuongu@gmail.com
     name = phuong

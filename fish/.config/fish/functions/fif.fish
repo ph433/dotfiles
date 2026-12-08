@@ -22,7 +22,7 @@ function fif --description "Tìm kiếm nội dung realtime bằng ripgrep và f
         --bind "start:reload:$RG_PREFIX -- {q}" \
         --bind "change:reload:$RG_PREFIX -- {q} || true" \
         --delimiter : \
-        --preview 'bat --color=always --highlight-line {2} {1} 2>/dev/null || cat {1}' \
+        --preview 'cat --color=always --highlight-line {2} {1} 2>/dev/null || cat {1}' \
         --preview-window 'up,60%,border-bottom,+{2}+3/3' \
         --bind 'enter:become(nvim +{2} {1})'
 end

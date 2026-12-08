@@ -283,7 +283,7 @@
   _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _
   @gg     `       -       =       S-=     /       _       _       \       [       S-9     S-0     ]       _               _       _       _       _
   bks     1       2       3       4       5       _       _       6       @7-     @8-     @9-     @0-     @repa           _       _       _       _
-  _       _       S-;     ;       C-o     _       _       _       '       S-'     ,       .       _                       _       _       _       _
+  _       _       S-;     ;       C-;     _       _       _       '       S-'     ,       .       _                       _       _       _       _
   _       _       _       _       _       _       _       _       _       _       _       _               _               _       _       _
   _       _       _                         spc                   _       _                       _       _       _       _               _
 )
@@ -752,7 +752,7 @@
   bks_ (multi (macro bks) (layer-toggle nvim_delete))
   esca (multi (macro esc) (layer-switch app_open))
   C-/ (multi (macro g c))
-  nvtg (multi (layer-toggle mod_nvim) (on-release tap-virtualkey v_ent))
+  nvtg (multi (macro C-n) (layer-toggle mod_nvim) (on-release tap-virtualkey v_ent))
   
   rep-a rpt-any
   repa rpt-any
