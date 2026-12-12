@@ -1,9 +1,9 @@
 function fish_user_key_bindings
     set -l mode default
     bind --mode $mode up 'history_fzf'
+    bind --mode $mode right '_key_right'
     bind --mode $mode down '__smart_key_exec down'
     bind --mode $mode left '__smart_key_exec left'
-    bind --mode $mode right '__smart_key_exec right'
     bind --mode $mode backspace '__smart_key_exec backspace ls'
     bind --mode $mode delete '__smart_key_exec delete lta'
     bind --mode $mode home '__smart_key_exec home'
@@ -25,12 +25,14 @@ function fish_user_key_bindings
     bind --mode $mode @ '__on_at_key'
     bind --mode $mode ctrl-p 'fzf_menu_git'
     bind --mode $mode ctrl-left 'backward-word'
-    bind --mode $mode ctrl-tab accept-autosuggestion beginning-of-buffer kill-bigword
+    bind --mode $mode ctrl-tab _key_ctrl_tab
     bind --mode $mode ctrl-right 'forward-word'
     bind --mode $mode shift-up 'cd ..; commandline -f repaint'
+    bind --mode $mode ctrl-r '__smart_history_pager myhist'
     bind --mode $mode tab '__smart_pager_switch mypager'
     bind --mode $mode escape '__smart_pager_switch mypager search'
     fish_user_key_bindings_mypager
+    fish_user_key_bindings_select
     
     # set -g fish_bind_mode default
 end

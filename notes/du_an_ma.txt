@@ -1,0 +1,10 @@
+                 alacritty --config-file /tmp/empty.toml
+^Ctest: unexpected argument at index 3: 'alacritty'
+-f /tmp/empty.toml alacritty
+                   ^
+
+
+~/.config/fish/config.fish (line 92):
+                if test -f $expanded_arg
+                   ^
+in function 'log_recent_files' with arguments 'touch\ /tmp/empty.toml\nalacritty\ --config-file\ /tmp/empty.toml'
