@@ -118,3 +118,25 @@ action = "ScrollToBottom"
 [[keyboard.bindings]]
 key = "Delete"
 chars = "\u001b[3~"
+
+[[keyboard.bindings]]
+key = "Enter"
+mods = "Control"
+chars = "\u001b[13;5u"
+
+[[keyboard.bindings]]
+key = "Back"
+mods = "Control"
+chars = "\u001b[127;5u"
+
+[[keyboard.bindings]]
+key = "Home"
+mods = "Shift"
+mode = "~Vi"
+chars = "\u001b[1;2H"
+
+[[keyboard.bindings]]
+key = "End"
+mods = "Shift"
+mode = "~Vi"
+chars = "\u001b[1;2F"
