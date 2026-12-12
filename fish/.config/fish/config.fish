@@ -19,6 +19,7 @@ if status is-interactive
     abbr -a ga "git add"
     abbr -a gp "git push"
     abbr -a gd "git diff"
+    abbr -a gl "git log"
     abbr -a gc --set-cursor 'git commit -m "%"'
     
     set -g fish_greeting ""

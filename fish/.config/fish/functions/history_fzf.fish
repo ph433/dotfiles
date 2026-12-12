@@ -8,7 +8,7 @@ function history_fzf -d "Tìm history full màn hình bằng fzf"
         --read0 \
         --print0 \
         --prompt="History > " \
-        --preview="echo {}; echo {q}" \
+        --preview="echo {}" \
         --preview-window="bottom:10%:wrap" \
         --expect=right \
         --scheme=history \
