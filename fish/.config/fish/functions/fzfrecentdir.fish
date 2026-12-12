@@ -8,9 +8,10 @@ function fzfrecentdir -d "Tìm thư mục dựa trên lịch sử di chuyển (T
         --prompt="📁 Recent Dir> " \
         --delimiter=' │ ' \
         --nth=2.. \
+        --scheme=history \
         --tiebreak=index \
-        --preview="eza --tree --level=1 --icons --color=always {2} 2>/dev/null || ls -la {2}" \
-        --preview-window="bottom:60%:hidden" \
+        --preview="basename {2}; echo {2}" \
+        --preview-window="bottom:10%:wrap" \
         --expect=right,enter \
         --layout=reverse \
         --height=100%)

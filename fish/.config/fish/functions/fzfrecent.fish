@@ -8,9 +8,10 @@ function fzfrecent -d "Tìm file dựa trên lịch sử mở trong Neovim (Dash
         --prompt="🕒 Nvim Recent> " \
         --delimiter=' │ ' \
         --nth=2.. \
+        --scheme=history \
         --tiebreak=index \
-        --preview="bat --color=always {2} 2>/dev/null || cat {2}" \
-        --preview-window="bottom:70%:hidden" \
+        --preview='basename {2}; echo {2}' \
+        --preview-window="bottom:10%:wrap" \
         --expect=right,enter \
         --layout=reverse \
         --height=100%)
