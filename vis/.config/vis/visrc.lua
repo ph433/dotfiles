@@ -1,5 +1,6 @@
 require('vis')
 require('plugins/autopair')
+require('plugins/vis-commentary')
 local smart_space = require('spacetabmovnN')
 local my_keymaps = require('my_keymaps')
 -- 1. Cấu hình toàn cục và phím tắt (Chạy 1 lần khi khởi động)

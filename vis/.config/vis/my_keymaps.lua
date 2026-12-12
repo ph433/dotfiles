@@ -63,6 +63,9 @@ function M.setup()
 	vis:map(vis.modes.NORMAL, '<S-Down>', function() vis:feedkeys('vj') end, 'Select line down')
 	vis:map(vis.modes.VISUAL, '<S-Up>', function() vis:feedkeys('k') end, 'Extend line up')
 	vis:map(vis.modes.VISUAL, '<S-Down>', function() vis:feedkeys('j') end, 'Extend line down')
+	vis:map(vis.modes.NORMAL, 'U', 'yyp')
+	vis:map(vis.modes.NORMAL, 's', 'gcc')  -- Dòng hiện tại
+	vis:map(vis.modes.VISUAL, 's', 'gc')   -- Các dòng trong vùng chọn
 end
 
 return M
