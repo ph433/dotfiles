@@ -1,27 +1,20 @@
 [global]
-    # Tắt hiển thị icon
+    origin = top-center
+    offset = 0x0
+
+    width = (0, 400)
+    height = 200
     icon_position = off
-
-    # Font chữ mặc định cho thông báo thường
     font = JetBrainsMono Nerd Font Bold 14
-
-    # Mở rộng kích thước để hiển thị đủ nội dung dài
-    width = (120, 400)
-    height = (0, 200)
-
-    padding = 10
-    horizontal_padding = 14
+    padding = 0
+    horizontal_padding = 8
+    frame_width = 1
     format = "<b>%s</b>\n%b"
 
 [kanata-layer]
     stack_tag = "kanata"
     alignment = center
-    background = "#282a36"   # Dracula Background
-    foreground = "#ff79c6"   # Dracula Pink (Chữ hồng)
-    frame_color = "#bd93f9"  # Dracula Purple (Màu viền)
-
-    # Thu nhỏ riêng cho Kanata để khung tự động co gọn lại
-    font = JetBrainsMono Nerd Font Bold 12
-    padding = 6
-    horizontal_padding = 10
-    format = "<b>%s</b>"
+    background = "#282a36"
+    foreground = "#ff79c6"
+    frame_color = "#bd93f9"
+    format = "<span size='10pt'><b>%s</b></span>"
