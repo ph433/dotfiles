@@ -1,10 +1,29 @@
 fish_add_path $HOME/.cargo/bin $HOME/.local/bin $HOME/.fzf/bin
 
 if status is-interactive
-    alias v=nvim
-    abbr -a '!@' --position anywhere --function __last_arg
+    
+    abbr -a v "vis"
+    abbr -a c "cat"
+    abbr -a h "head"
+    abbr -a t "tail"
+    abbr -a fD "functions -D"
+    abbr -a xi "xclip -selection clipboard"
+    abbr -a xo "xclip -selection clipboard -o |"
+    abbr -a xt "xclip -selection clipboard -o | tee"
+    abbr -a xta "xclip -selection clipboard -o | tee -a"
+    abbr -a en 'echo "" >>'
+    abbr -a --set-cursor='%' -- e  'echo "%"'
+    abbr -a --set-cursor='%' -- ea 'echo "%" >> '
+    abbr -a --set-cursor='%' -- eo 'echo "%" > '
+    abbr -a gs "git status"
+    abbr -a ga "git add"
+    abbr -a gp "git push"
+    abbr -a gd "git diff"
+    abbr -a gc --set-cursor 'git commit -m "%"'
     
     set -g fish_greeting ""
+    set -g fish_cursor_selection_mode inclusive
+    set -gx LESS -R
     set -gx fzf_fd_opts --type=d --hidden --follow --exclude=.git --color=always
     stty susp undef
     # Nạp LS_COLORS cho phiên tương tác
