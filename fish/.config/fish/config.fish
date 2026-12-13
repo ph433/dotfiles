@@ -23,7 +23,7 @@ if status is-interactive
     abbr -a --set-cursor='%' -- eo 'echo "%" > '
     abbr -a --set-cursor -- fdh 'fd -H "%"'
     abbr -a gs "git status"
-    abbr -a ga "git add"
+    abbr -a ga "git add -v"
     abbr -a gp "git push"
     abbr -a gd "git diff"
     abbr -a gdn "git diff --name-only"
