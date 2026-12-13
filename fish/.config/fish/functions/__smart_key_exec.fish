@@ -91,7 +91,7 @@ function __smart_key_exec --description "Gõ phím tắt thông minh cho Fish Sh
             set -l buf (commandline | string collect)
             set -l pos (commandline -C)
             if test $pos -lt (string length -- "$buf")
-                and not string match -qr '\s' -- (string sub -s (math $pos + 1) -l 1 -- "$buf")
+                and not string match -qr '[\s();|&<>"\']' -- (string sub -s (math $pos + 1) -l 1 -- "$buf")
                 commandline -i ' '
                 commandline -C $pos
                 commandline -f expand-abbr forward-char
@@ -104,7 +104,7 @@ function __smart_key_exec --description "Gõ phím tắt thông minh cho Fish Sh
             commandline -f expand-abbr
             # abbr dùng --set-cursor thì không thêm dấu cách
             if test "$cmd" != "$tok"
-                or not contains -- "$tok" gc e ea eo
+                or not contains -- "$tok" gc ea eo xrg b be fe fdh
                 commandline -i ' '
             end
             case enter

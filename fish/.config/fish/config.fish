@@ -4,24 +4,37 @@ if status is-interactive
     
     abbr -a v "vis"
     abbr -a c "cat"
+    abbr -a cA "cat -A"
     abbr -a h "head"
     abbr -a t "tail"
+    abbr -a tf "tail -f"
+    abbr -a cp "cp -v"
     abbr -a fD "functions -D"
+    abbr -a f "function"
+    abbr -a fs "functions"
     abbr -a xi "xclip -selection clipboard"
     abbr -a xo "xclip -selection clipboard -o |"
-    abbr -a xt "xclip -selection clipboard -o | tee"
+    abbr -a --set-cursor='%' -- xrg 'xclip -selection clipboard -o | rg "%"'
+    abbr -a xto "xclip -selection clipboard -o | tee"
     abbr -a xta "xclip -selection clipboard -o | tee -a"
     abbr -a en 'echo "" >>'
-    abbr -a --set-cursor='%' -- e  'echo "%"'
+    abbr -a e 'echo'
     abbr -a --set-cursor='%' -- ea 'echo "%" >> '
     abbr -a --set-cursor='%' -- eo 'echo "%" > '
+    abbr -a --set-cursor -- fdh 'fd -H "%"'
     abbr -a gs "git status"
     abbr -a ga "git add"
     abbr -a gp "git push"
     abbr -a gd "git diff"
+    abbr -a gdn "git diff --name-only"
+    abbr -a gr "git restore"
     abbr -a gl "git log"
     abbr -a gc --set-cursor 'git commit -m "%"'
-    
+    abbr -a src "source"
+    abbr -a cl "commandline"
+    abbr -a sl "string length --"
+    abbr -a b --position command 'begin
+'
     set -g fish_greeting ""
     set -g fish_cursor_selection_mode inclusive
     set -gx LESS -R
