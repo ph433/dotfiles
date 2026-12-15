@@ -86,3 +86,14 @@ vis:command_register("lua", function(argv, force, win, selection, range)
     return true
 end, "Thực thi mã Lua trực tiếp")
 
+local function set_title(text)
+    local tty = io.open("/dev/tty", "w")
+    if not tty then return end
+    tty:write("\027]0;" .. text:gsub("%c", "") .. "\007")
+    tty:close()
+end
+
+vis.events.subscribe(vis.events.WIN_OPEN, function(win)
+    local name = win.file.name or "[No Name]"
+    set_title("vis " .. name)
+end)
