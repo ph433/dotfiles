@@ -2,7 +2,24 @@ fish_add_path $HOME/.cargo/bin $HOME/.local/bin $HOME/.fzf/bin
 
 if status is-interactive
     
+    abbr -a his "history"
+    abbr -a rm "rm -v"
+    abbr -a p "printf"
+    abbr -a ps "printf '%s'"
+    abbr -a --set-cursor='@' -- pA "printf '%s' \$@ | cat -A"
+    abbr -a hs "history search"
+    abbr -a se "set -e"
+    abbr -a sl "set -l"
+    abbr -a sg "set -g"
+    abbr -a sS "set --show"
+    abbr -a s "string"
+    abbr -a strl "string length --"
+    abbr -a sec "string escape"
+    abbr -a sc "string collect"
+    abbr -a sj "string join"
     abbr -a v "vis"
+    abbr -a l "less"
+    abbr -a m "more"
     abbr -a c "cat"
     abbr -a cA "cat -A"
     abbr -a h "head"
@@ -19,6 +36,7 @@ if status is-interactive
     abbr -a xta "xclip -selection clipboard -o | tee -a"
     abbr -a en 'echo "" >>'
     abbr -a e 'echo'
+    abbr -a ev 'echo $' # stand for echo $var
     abbr -a --set-cursor='%' -- ea 'echo "%" >> '
     abbr -a --set-cursor='%' -- eo 'echo "%" > '
     abbr -a --set-cursor -- fdh 'fd -H "%"'
@@ -32,9 +50,11 @@ if status is-interactive
     abbr -a gc --set-cursor 'git commit -m "%"'
     abbr -a src "source"
     abbr -a cl "commandline"
-    abbr -a sl "string length --"
     abbr -a b --position command 'begin
 '
+    abbr -a --set-cursor -- be 'begin'\n'%'\n'end'
+    abbr -a --set-cursor -- fe 'function %'\n'end'
+
     set -g fish_greeting ""
     set -g fish_cursor_selection_mode inclusive
     set -gx LESS -R

@@ -59,7 +59,7 @@ function fzfrecent -d "Tìm file dựa trên lịch sử mở trong Neovim (Dash
             if test -d "$target"
                 cd "$target"
             else if test -f "$target"
-                nvim "$target"
+                vis "$target"
             end
     end
 

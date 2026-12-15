@@ -14,13 +14,16 @@ function __smart_key_exec --description "Gõ phím tắt thông minh cho Fish Sh
                 commandline -r "$target_cmd"
                 commandline -f execute
             case down
-                cd_smart_toggle
+                echo "fix later (find the dir from home or cur dir)"
+                commandline -f repaint
             case up
                 history_fzf
             case 'end'
-                __fzf_search_directory_custom
+                echo "fix later (find the dir from home or cur dir)"
+                commandline -f repaint
             case home
-                __fzf_find_files_custom
+                echo "fix later home (find the dir from home or cur dir)"
+                commandline -f repaint
             case left
                 fzfrecent
             case space
@@ -32,14 +35,6 @@ function __smart_key_exec --description "Gõ phím tắt thông minh cho Fish Sh
             case ctrl-enter
                 commandline -r -- $history[1]
                 commandline -f execute
-            case escape
-                __fish_fzf_complete
-            case insert
-                diff_clip
-            case pageup
-                fdf
-            case pagedown
-                fdd
             case '*'
                 # Các phím số (1, 2, 3...): Eval trực tiếp & repaint
                 eval $target_cmd
@@ -58,28 +53,9 @@ function __smart_key_exec --description "Gõ phím tắt thông minh cho Fish Sh
             case up
                 history_fzf
             case 'end'
-               # Sửa lại logic test an toàn
-               if test "$cursor_pos" -eq "$cmd_len"
-                   # 1. Lưu lại nội dung buffer hiện tại
-                   set -l old_cmd (commandline)
-                   set -l old_len (string length -- "$old_cmd")[1]
-        
-                   # 2. Thử chấp nhận autosuggestion (nếu có chữ mờ)
-                   commandline -f accept-autosuggestion
-        
-                   # 3. Kiểm tra xem sau khi bấm accept thì buffer có dài thêm ra không
-                   if test (string length -- (commandline))[1] -eq "$old_len"
-                       __fzf_search_directory_custom
-                   end
-               else
-                   commandline -f end-of-line
-               end               
+                commandline -f end-of-line
             case home
-                if test "$cursor_pos" -eq 0
-                    __fzf_find_files_custom
-                else
-                    commandline -f beginning-of-line
-                end
+                commandline -f beginning-of-line
             case left
                 if test "$cursor_pos" -eq 0
                     fzfrecent
@@ -104,7 +80,7 @@ function __smart_key_exec --description "Gõ phím tắt thông minh cho Fish Sh
             commandline -f expand-abbr
             # abbr dùng --set-cursor thì không thêm dấu cách
             if test "$cmd" != "$tok"
-                or not contains -- "$tok" gc ea eo xrg b be fe fdh
+                or not contains -- "$tok" gc ea eo xrg b be fe fdh ev pA
                 commandline -i ' '
             end
             case enter
@@ -115,14 +91,6 @@ function __smart_key_exec --description "Gõ phím tắt thông minh cho Fish Sh
                 commandline -f delete-char
             case backspace
                 commandline -f backward-delete-char
-            case escape
-                __fish_fzf_complete
-            case insert
-                __nvim_open_func_source
-            case pageup
-                fdf
-            case pagedown
-                fdd
             case '*'
                 commandline -i "$key"
         end
