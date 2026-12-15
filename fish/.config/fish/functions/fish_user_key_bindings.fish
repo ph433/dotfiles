@@ -3,7 +3,7 @@ function fish_user_key_bindings
     bind --mode $mode ctrl-home beginning-of-buffer
     bind --mode $mode ctrl-end end-of-buffer
 
-    bind --mode $mode up 'history_fzf'
+    bind --mode $mode up '__smart_key_exec up'
     bind --mode $mode right '_key_right'
     bind --mode $mode down '__smart_key_exec down'
     bind --mode $mode left '__smart_key_exec left'

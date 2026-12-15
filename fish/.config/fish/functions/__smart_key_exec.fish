@@ -5,6 +5,10 @@ function __smart_key_exec --description "Gõ phím tắt thông minh cho Fish Sh
     set -l key $argv[1]
     set -l target_cmd $argv[2]
     set -l current_cmd (commandline | string trim)
+    if contains -- "$key" up down; and test (count (commandline)) -gt 1
+        commandline -f $key-line
+        return
+    end
     
     if test -z "$current_cmd"
         # 1. Khi dòng lệnh RỖNG:
@@ -80,7 +84,7 @@ function __smart_key_exec --description "Gõ phím tắt thông minh cho Fish Sh
             commandline -f expand-abbr
             # abbr dùng --set-cursor thì không thêm dấu cách
             if test "$cmd" != "$tok"
-                or not contains -- "$tok" gc ea eo xrg b be fe fdh ev pA
+                or not contains -- "$tok" gc ea eo xrg b be fe fdh ev pA pAo
                 commandline -i ' '
             end
             case enter
