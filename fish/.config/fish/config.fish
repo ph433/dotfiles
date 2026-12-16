@@ -62,6 +62,7 @@ if status is-interactive
     set -g fish_key_bindings fish_vi_key_bindings
     function __init_vi_normal_mode --on-event fish_prompt
         set -g fish_bind_mode default
+        set -g fish_cursor_selection_mode exclusive
         functions -e __init_vi_normal_mode
     end
     set -gx fzf_fd_opts --type=d --hidden --follow --exclude=.git --color=always
