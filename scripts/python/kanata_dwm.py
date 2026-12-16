@@ -38,6 +38,9 @@ def get_window_info(win_id):
 def determine_layer(win_class, win_title):
     wc = win_class.lower()
     wt = win_title.lower()
+    
+    if wt in ("fzf", "less"):
+        return "base"
 
     # 1. ƯU TIÊN KIỂM TRA TIÊU ĐỀ TRƯỚC
     # Chỉ bắt chữ "vis" nếu nó đứng đầu (vis file.txt) hoặc có dấu cách (vis - file)

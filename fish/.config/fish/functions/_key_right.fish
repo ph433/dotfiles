@@ -1,7 +1,4 @@
 function _key_right
-    # cho con trỏ ra sau ký tự cuối, ở mọi mode
-    set -g fish_cursor_end_mode exclusive
-    
     set -l buf (commandline | string collect)
     set -l pos (commandline -C)
     set -l len (string length -- "$buf")
