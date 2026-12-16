@@ -1,0 +1,8 @@
+#!/bin/sh
+[ -t 1 ] || exec /usr/bin/less "$@"
+
+printf "\033]2;less\007" 2>/dev/null >/dev/tty
+/usr/bin/less "$@"
+ret=$?
+printf "\033]2;%s\007" "${PWD##*/}" 2>/dev/null >/dev/tty
+exit $ret
