@@ -65,7 +65,7 @@
 
 (deflayer mod_nvim
   _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _
-  del     esc     home    up      end     _       _       _       _       prtsc   pgup    pgdn    @:_     @fhinv          _       _       _       _
+  del     esc     home    up      end     A-ent   _       _       M-spc   prtsc   pgup    pgdn    @:_     @fhinv          _       _       _       _
   bks     tab     left    down    rght    spc     _       _       @fd     @c_v-sw @s_v-sw @m_v-sw @a_v-sw @fhinvv         _       _       _       _
   @ss     C-z     C-x     C-c     C-v     C-y     _       _       @nvv    A-c     A-v     C-a     @ss                     _       _       _       _
   _       _       _       _       _       _       _       @colnvr @m_n    @cole_  @/_ent  _               _               _       _       _

@@ -52,8 +52,7 @@ if status is-interactive
     abbr -a gc --set-cursor 'git commit -m "%"'
     abbr -a src "source"
     abbr -a cl "commandline"
-    abbr -a b --position command 'begin
-'
+    abbr -a --set-cursor -- b (printf 'begin\n%%' | string collect)
     abbr -a --set-cursor -- be 'begin'\n'%'\n'end'
     abbr -a --set-cursor -- fe 'function %'\n'end'
 
