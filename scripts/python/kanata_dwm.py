@@ -56,7 +56,7 @@ def determine_layer(win_class, win_title):
         return "mod_qutebrowser"
 
     # 3. Mặc định
-    return "base"
+    return "mod_nvim"
 
 def listen_to_event(event_name):
     process = subprocess.Popen(

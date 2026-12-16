@@ -4,6 +4,7 @@ if status is-interactive
     
     abbr -a his "history"
     abbr -a rm "rm -v"
+    abbr -a x "xdg-open"
     abbr -a p "printf"
     abbr -a ps "printf '%s'"
     abbr -a --set-cursor='@' -- pA "printf 'var: %s\n' \$@ | cat -A"
@@ -57,8 +58,12 @@ if status is-interactive
     abbr -a --set-cursor -- fe 'function %'\n'end'
 
     set -g fish_greeting ""
-    set -g fish_cursor_selection_mode inclusive
     set -gx LESS -R
+    set -g fish_key_bindings fish_vi_key_bindings
+    function __init_vi_normal_mode --on-event fish_prompt
+        set -g fish_bind_mode default
+        functions -e __init_vi_normal_mode
+    end
     set -gx fzf_fd_opts --type=d --hidden --follow --exclude=.git --color=always
     stty susp undef
     # Nạp LS_COLORS cho phiên tương tác
