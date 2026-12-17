@@ -31,27 +31,12 @@ function M.setup()
 
 	-- 4. Điều hướng nhanh (Ctrl+Home/End, Ctrl+Left/Right)
 	vis:map(vis.modes.NORMAL, '<C-Home>', function() vis:feedkeys('gg') end, 'Beginning of file')
-	vis:map(vis.modes.NORMAL, '<C-End>', function() vis:feedkeys('G$') end, 'End of file')
+	vis:map(vis.modes.NORMAL, '<C-End>', function() vis:feedkeys('G') end, 'End of file')
 
 	vis:map(vis.modes.NORMAL, '<C-Left>', function() vis:feedkeys('b') end, 'Word backward')
 	vis:map(vis.modes.NORMAL, '<C-Right>', function() vis:feedkeys('w') end, 'Word forward')
-	
-	-- Visual: phím điều hướng không giữ Shift -> về Normal rồi di chuyển
-	local exit_and_move = {
-		['<Left>']    = '<Left>',
-		['<Right>']   = '<Right>',
-		['<Up>']      = '<Up>',
-		['<Down>']    = '<Down>',
-		['<C-Left>']  = 'b',
-		['<C-Right>'] = 'w',
-		['<C-Home>']  = 'gg',
-		['<C-End>']   = 'G$',
-	}
-	for key, motion in pairs(exit_and_move) do
-		vis:map(vis.modes.VISUAL, key, function()
-			vis:feedkeys('<Escape>' .. motion)
-		end, 'Exit visual and move')
-	end
+	vis:map(vis.modes.VISUAL, '<C-Left>', function() vis:feedkeys('b') end, 'Extend word backward')
+	vis:map(vis.modes.VISUAL, '<C-Right>', function() vis:feedkeys('w') end, 'Extend word forward')
 
 	-- 5. Bôi đen chuẩn Windows/VS Code (Shift + Mũi tên / Home / End)
 	vis:map(vis.modes.NORMAL, '<S-Left>', function() vis:feedkeys('vh') end, 'Select char left')
