@@ -27,6 +27,15 @@
   lctl    lmet    lalt                       spc                  ralt    f23                     left    down    rght    kp0             kp.
 )
 
+(deflayer mod_nvim
+  _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _
+  del     esc     home    up      end     A-ent   _       _       M-spc   prtsc   pgup    pgdn    @:_     @fhinv          _       _       _       _
+  bks     tab     left    down    rght    spc     _       _       @fd     @c_v-sw @s_v-sw @m_v-sw @a_v-sw @fhinvv         _       _       _       _
+  @ss     C-z     C-x     C-c     C-v     C-y     _       _       @nvv    A-c     A-v     C-a     @ss                     _       _       _       _
+  _       _       _       _       _       _       _       @colnvr @m_n    @cole_  @/_ent  _               _               _       _       _
+  _       _       @numt                     ent                   @colnv  _                       _       _       _       _               _
+)
+
 (deflayer base
   _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _
   del     esc     home    up      end     A-ent   _       _       M-spc   prtsc   pgup    pgdn    ;       /               _       _       _       _
@@ -61,15 +70,6 @@
   _       M-f1    M-f2    M-f3    M-f4    M-f5    M-f11   M-f12   M-f6    M-f7    M-f8    M-f9    M-f10                   _       _       _       _
   _       _       _       _       _       _       _       _       _       _       _       _               _               _       _       _
   _       _       _       _                                       _       _                       _       _       _       _               _
-)
-
-(deflayer mod_nvim
-  _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _       _
-  del     esc     home    up      end     A-ent   _       _       M-spc   prtsc   pgup    pgdn    @:_     @fhinv          _       _       _       _
-  bks     tab     left    down    rght    spc     _       _       @fd     @c_v-sw @s_v-sw @m_v-sw @a_v-sw @fhinvv         _       _       _       _
-  @ss     C-z     C-x     C-c     C-v     C-y     _       _       @nvv    A-c     A-v     C-a     @ss                     _       _       _       _
-  _       _       _       _       _       _       _       @colnvr @m_n    @cole_  @/_ent  _               _               _       _       _
-  _       _       @numt                     ent                   @colnv  _                       _       _       _       _               _
 )
 
 (deflayer mod_nvim_netrw

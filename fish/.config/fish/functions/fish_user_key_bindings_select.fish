@@ -7,7 +7,7 @@ function fish_user_key_bindings_select
         bind -M visual $keys[$i] $moves[$i]
 
         set -l normal_key (string replace "shift-" "" -- $keys[$i])
-        bind -M visual -m default $normal_key end-selection $moves[$i] repaint-mode
+        bind -M visual $normal_key $moves[$i]
     end
 
     bind -M visual -m default escape end-selection repaint-mode
