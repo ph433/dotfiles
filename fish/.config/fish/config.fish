@@ -63,7 +63,7 @@ if status is-interactive
         functions -e __init_vi_normal_mode
         
         function __keep_exclusive --on-variable fish_bind_mode
-            set -g fish_cursor_selection_mode exclusive
+            set -g fish_cursor_selection_mode inclusive
             set -g fish_cursor_end_mode exclusive
         end
         

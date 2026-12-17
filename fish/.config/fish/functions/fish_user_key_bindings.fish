@@ -3,6 +3,8 @@ function fish_user_key_bindings
     bind ctrl-home beginning-of-buffer
     bind ctrl-end end-of-buffer
     bind ctrl-c clear-commandline
+    bind ctrl-z undo
+    bind ctrl-y redo
     bind shift-enter 'commandline -i \n (commandline --search-field >/dev/null && echo --search-field)' expand-abbr
     bind up '__smart_key_exec up'
     bind right '_key_right'
