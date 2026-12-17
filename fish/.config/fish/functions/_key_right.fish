@@ -34,7 +34,13 @@ function _key_right
     
     # 3. cuối dòng: chỉ nhận gợi ý khi nó thật sự thêm chữ
     set -l last (history search --prefix --case-sensitive --max=1 -- "$buf" | string collect)
-    if commandline --showing-suggestion; and test "x$last" != "x$buf"
+    # fish báo có gợi ý sau `end` dù không có gì để accept
+    set -l ghost 0
+    if test -z "$last"; and string match -qr '(^|[\n;])\s*end$' -- "$buf"
+        set ghost 1
+    end
+
+    if test $ghost = 0; and commandline --showing-suggestion; and test "x$last" != "x$buf"
         commandline -f forward-bigword
     else
         fzfrecentdir
