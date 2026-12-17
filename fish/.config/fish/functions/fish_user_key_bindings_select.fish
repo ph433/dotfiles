@@ -1,53 +1,21 @@
 function fish_user_key_bindings_select
-    # bắt đầu bôi đen
-    bind --mode default shift-right      -m select begin-selection forward-char
-    bind --mode default shift-left       -m select begin-selection backward-char
-    bind --mode default ctrl-shift-right -m select begin-selection forward-word
-    bind --mode default ctrl-shift-left  -m select begin-selection backward-word
-    bind --mode default shift-home       -m select begin-selection beginning-of-line
-    bind --mode default shift-end        -m select begin-selection end-of-line
-    bind --mode default ctrl-shift-home  -m select begin-selection beginning-of-buffer
-    bind --mode default ctrl-shift-end   -m select begin-selection end-of-buffer
-    bind --mode default shift-up   -m select begin-selection __sel_up
-    bind --mode default shift-down -m select begin-selection __sel_down
+    set -l keys  shift-right  shift-left    ctrl-shift-right ctrl-shift-left shift-home        shift-end   ctrl-shift-home     ctrl-shift-end shift-up shift-down
+    set -l moves forward-char backward-char forward-word     backward-word   beginning-of-line end-of-line beginning-of-buffer end-of-buffer  __sel_up __sel_down
 
-    # trong lúc bôi đen
-    bind --mode select shift-right      forward-char
-    bind --mode select shift-left       backward-char
-    bind --mode select ctrl-shift-right forward-word
-    bind --mode select ctrl-shift-left  backward-word
-    bind --mode select shift-home       beginning-of-line
-    bind --mode select shift-end        end-of-line
-    bind --mode select ctrl-shift-home  beginning-of-buffer
-    bind --mode select ctrl-shift-end   end-of-buffer
-    bind --mode select shift-up   __sel_up
-    bind --mode select shift-down __sel_down
+    for i in (seq (count $keys))
+        bind -M default -m visual $keys[$i] begin-selection $moves[$i] repaint-mode
+        bind -M visual $keys[$i] $moves[$i]
 
-    # bỏ chọn
-    bind --mode select right  -m default end-selection forward-char
-    bind --mode select left   -m default end-selection backward-char
-    bind --mode select up   -m default end-selection __sel_up
-    bind --mode select down -m default end-selection __sel_down
-    bind --mode select home -m default end-selection beginning-of-line
-    bind --mode select end  -m default end-selection end-of-line
-    bind --mode select ctrl-left  -m default end-selection backward-word
-    bind --mode select ctrl-right -m default end-selection forward-word
-    bind --mode select ctrl-home  -m default end-selection beginning-of-buffer
-    bind --mode select ctrl-end   -m default end-selection end-of-buffer
-    bind --mode select escape -m default end-selection
-
-    # thao tác trên vùng chọn
-    bind --mode select ctrl-c    -m default fish_clipboard_copy end-selection
-    bind --mode select ctrl-x    -m default fish_clipboard_copy kill-selection end-selection
-    bind --mode select backspace -m default kill-selection end-selection
-    bind --mode select delete    -m default kill-selection end-selection
-    bind --mode select ctrl-v    -m default kill-selection end-selection fish_clipboard_paste
-
-    # gõ ký tự thì thay thế vùng chọn
-    for char in (string split '' '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!"#$%&\'()*+,-./:;<=>?@[\]^_`{|}~')
-        bind --mode select $char -m default kill-selection end-selection self-insert
+        set -l normal_key (string replace "shift-" "" -- $keys[$i])
+        bind -M visual -m default $normal_key end-selection $moves[$i] repaint-mode
     end
-    bind --mode select space -m default kill-selection end-selection self-insert
+
+    bind -M visual -m default escape end-selection repaint-mode
+    bind -M visual -m default ctrl-c fish_clipboard_copy end-selection repaint-mode
+    bind -M visual -m default ctrl-x    fish_clipboard_copy kill-selection end-selection repaint-mode
+    bind -M visual -m default backspace kill-selection end-selection repaint-mode
+    bind -M visual -m default delete    kill-selection end-selection repaint-mode
+    bind -M visual -m default ctrl-v    kill-selection end-selection fish_clipboard_paste repaint-mode
 end
 
 function __sel_up

@@ -4,6 +4,7 @@ if status is-interactive
     
     abbr -a his "history"
     abbr -a rm "rm -v"
+    abbr -a mv "mv -v"
     abbr -a x "xdg-open"
     abbr -a p "printf"
     abbr -a ps "printf '%s'"
@@ -67,7 +68,7 @@ if status is-interactive
             | source
         
         set -g fish_bind_mode default
-        set -g fish_cursor_selection_mode exclusive
+        set -g fish_cursor_selection_mode inclusive
         set -g fish_cursor_end_mode exclusive
     end
     
