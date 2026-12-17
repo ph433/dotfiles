@@ -7,7 +7,7 @@ function fish_user_key_bindings
     bind ctrl-y redo
     bind shift-enter 'commandline -i \n (commandline --search-field >/dev/null && echo --search-field)' expand-abbr
     bind up '__smart_key_exec up'
-    bind right '_key_right'
+    bind right _key_right __key_right_after
     bind down '__smart_key_exec down'
     bind left '__smart_key_exec left'
     bind backspace '__smart_key_exec backspace ls'
