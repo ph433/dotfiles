@@ -61,11 +61,10 @@ if status is-interactive
     set -g fish_key_bindings fish_vi_key_bindings
     function __init_vi_normal_mode --on-event fish_prompt
         functions -e __init_vi_normal_mode
-        
-        function __keep_exclusive --on-variable fish_bind_mode
-            set -g fish_cursor_selection_mode inclusive
-            set -g fish_cursor_end_mode exclusive
-        end
+
+        functions __fish_vi_key_bindings_on_mode_change \
+            | string replace -ar '(fish_cursor_end_mode\s+)inclusive' '${1}exclusive' \
+            | source
         
         set -g fish_bind_mode default
         set -g fish_cursor_selection_mode exclusive
