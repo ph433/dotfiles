@@ -22,13 +22,15 @@ function _key_right
     if test $pos -lt $len
         set -l rest (string sub -s (math $pos + 1) -- "$buf" | string collect -N)
 
-        if string match -qr '^[^\n]?\n' -- "$rest"
+        if test $pos -lt (math $len - 1); and string match -qr '^[^\n]?\n' -- "$rest"
+            # cut > pos: đang ở ký tự cuối dòng; cut == pos: đang ở ô \n
             set -l cut $pos
             string match -qr '^[^\n]' -- "$rest"; and set cut (math $pos + 1)
-            set -l head (string sub -l $cut -- "$buf" | string collect -N)
-            set -l line (string split \n -- "$head")[-1]
-            set line (string trim -l -- "$line")
-            echo "pos=$pos cut=$cut line=[$line] show="(commandline --showing-suggestion; echo $status)" longer="(__key_right_has_longer "$line"; echo $status) >> /tmp/kr.log
+
+            set -l row (commandline -L)
+            set -l lines (commandline -b)
+            set -l line (string trim -l -- "$lines[$row]")
+
             if commandline --showing-suggestion; and __key_right_has_longer "$line"
                 set -g __key_right_before "$buf"
                 set -g __key_right_nl 1
@@ -38,7 +40,8 @@ function _key_right
                     commandline -f accept-autosuggestion
                 end
             else
-                commandline -f down-line beginning-of-line
+                # một bước duy nhất: ký tự cuối -> ô \n, hoặc ô \n -> đầu dòng dưới
+                commandline -f forward-char-passive
             end
         else
             commandline -f forward-single-char
@@ -54,7 +57,6 @@ end
 function __key_right_has_longer -a line
     test -n "$line"; or return 1
     set -l n (string length -- "$line")
-
     for l in (history search --contains --case-sensitive --max=20 -- "$line" | string trim -l)
         if test (string length -- "$l") -gt $n; and test (string sub -l $n -- "$l") = "$line"
             return 0
