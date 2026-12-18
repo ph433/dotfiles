@@ -89,7 +89,7 @@ function __smart_key_exec --description "Gõ phím tắt thông minh cho Fish Sh
 
             # 1. con trỏ đang giữa một token: tách token ra rồi mới mở rộng abbr
             if test $pos -lt (string length -- "$buf")
-                and not string match -qr '[\s();|&<>"\']' -- (string sub -s (math $pos + 1) -l 1 -- "$buf")
+                and string match -qr '[^\s();|&<>"\']' -- (string sub -s (math $pos + 1) -l 1 -- "$buf")
                 commandline -i ' '
                 commandline -C $pos
                 commandline -f expand-abbr forward-char

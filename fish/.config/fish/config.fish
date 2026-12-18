@@ -51,6 +51,8 @@ if status is-interactive
     abbr -a gdn "git diff --name-only"
     abbr -a gr "git restore"
     abbr -a gl "git log"
+    abbr -a gS "git show"
+    abbr -a glo "git log --oneline"
     abbr -a gc --set-cursor 'git commit -m "%"'
     abbr -a src "source"
     abbr -a cl "commandline"
