@@ -67,9 +67,27 @@ function __smart_key_exec --description "Gõ phím tắt thông minh cho Fish Sh
                     commandline -f backward-char
                 end
             case space
-            # 1. con trỏ đang giữa một token: tách token ra rồi mới mở rộng abbr
             set -l buf (commandline | string collect)
             set -l pos (commandline -C)
+
+            # Dùng lại khoảng trắng sau tên lệnh hoặc cờ, kể cả sau Ctrl+Tab.
+            set -l gap (string match -rg "^([[:alnum:]_./+-]+(?: -[[:alnum:]_-]+)*)( +)" -- "$buf")
+            set -l reuse 0
+            if test (count $gap) -eq 2
+                set -l start (string length -- "$gap[1]")
+                set -l width (string length -- "$gap[2]")
+                if test $pos -ge $start; and test $pos -le (math $start + $width)
+                    set reuse 1
+                    set pos $start
+                    commandline -C $pos
+                    while test $width -gt 1
+                        commandline -f delete-char
+                        set width (math $width - 1)
+                    end
+                end
+            end
+
+            # 1. con trỏ đang giữa một token: tách token ra rồi mới mở rộng abbr
             if test $pos -lt (string length -- "$buf")
                 and not string match -qr '[\s();|&<>"\']' -- (string sub -s (math $pos + 1) -l 1 -- "$buf")
                 commandline -i ' '
@@ -81,11 +99,18 @@ function __smart_key_exec --description "Gõ phím tắt thông minh cho Fish Sh
             # 2. bình thường: mở rộng abbr rồi thêm dấu cách
             set -l tok (commandline -t | string collect)
             set -l cmd (commandline -p | string trim | string collect)
+            if test $reuse -eq 1
+                set cmd "$gap[1]"
+            end
             commandline -f expand-abbr
             # abbr dùng --set-cursor thì không thêm dấu cách
             if test "$cmd" != "$tok"
                 or not contains -- "$tok" gc ea eo xrg b be fe fdh ev pA pAo
-                commandline -i ' '
+                if test $reuse -eq 1
+                    commandline -f forward-char
+                else
+                    commandline -i ' '
+                end
             end
             case enter
                 commandline -f execute

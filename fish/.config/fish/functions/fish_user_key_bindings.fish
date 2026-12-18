@@ -15,6 +15,7 @@ function fish_user_key_bindings
     bind home '__smart_key_exec home'
     bind end '__smart_key_exec end'
     bind space '__smart_key_exec space'
+    bind -M insert space '__smart_key_exec space'
     bind enter '__smart_key_exec enter'
     bind ctrl-enter '__smart_key_exec ctrl-enter'
     bind insert '__smart_key_exec insert'

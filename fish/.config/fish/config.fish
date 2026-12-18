@@ -3,6 +3,7 @@ fish_add_path $HOME/.cargo/bin $HOME/.local/bin $HOME/.fzf/bin
 if status is-interactive
     
     abbr -a his "history"
+    abbr -a d "diff -u"
     abbr -a rm "rm -v"
     abbr -a mv "mv -v"
     abbr -a x "xdg-open"
